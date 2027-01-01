@@ -42,6 +42,7 @@ _dialect_lookup = {
     "redshift": ("dialect_redshift", "redshift_dialect"),
     "snowflake": ("dialect_snowflake", "snowflake_dialect"),
     "soql": ("dialect_soql", "soql_dialect"),
+    "spanner": ("dialect_spanner", "spanner_dialect"),
     "sparksql": ("dialect_sparksql", "sparksql_dialect"),
     "sqlite": ("dialect_sqlite", "sqlite_dialect"),
     "starrocks": ("dialect_starrocks", "starrocks_dialect"),
