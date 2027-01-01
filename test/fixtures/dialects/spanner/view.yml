@@ -1,0 +1,227 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: fc423caa43ccc46185713539b9a6a3da4763bf230870624a28df741c35c1b3db
+file:
+- statement:
+    create_view_statement:
+    - keyword: CREATE
+    - keyword: VIEW
+    - table_reference:
+        naked_identifier: DisplayCustomers
+    - keyword: SQL
+    - keyword: SECURITY
+    - keyword: INVOKER
+    - keyword: AS
+    - select_statement:
+        select_clause:
+        - keyword: SELECT
+        - select_clause_element:
+            column_reference:
+              naked_identifier: CustomerId
+        - comma: ','
+        - select_clause_element:
+            column_reference:
+              naked_identifier: DisplayName
+        from_clause:
+          keyword: FROM
+          from_expression:
+            from_expression_element:
+              table_expression:
+                table_reference:
+                  naked_identifier: Customers
+        where_clause:
+          keyword: WHERE
+          expression:
+            column_reference:
+              naked_identifier: Active
+            comparison_operator:
+              raw_comparison_operator: '='
+            boolean_literal: 'TRUE'
+- statement_terminator: ;
+- statement:
+    create_view_statement:
+    - keyword: CREATE
+    - keyword: OR
+    - keyword: REPLACE
+    - keyword: VIEW
+    - table_reference:
+      - naked_identifier: reporting
+      - dot: .
+      - naked_identifier: RecentTotals
+    - keyword: SQL
+    - keyword: SECURITY
+    - keyword: DEFINER
+    - keyword: AS
+    - with_compound_statement:
+        keyword: WITH
+        common_table_expression:
+          naked_identifier: RecentPurchases
+          keyword: AS
+          bracketed:
+            start_bracket: (
+            select_statement:
+              select_clause:
+              - keyword: SELECT
+              - select_clause_element:
+                  column_reference:
+                    naked_identifier: CustomerId
+              - comma: ','
+              - select_clause_element:
+                  column_reference:
+                    naked_identifier: Amount
+              - comma: ','
+              - select_clause_element:
+                  expression:
+                    case_expression:
+                    - keyword: CASE
+                    - when_clause:
+                      - keyword: WHEN
+                      - expression:
+                          column_reference:
+                            naked_identifier: Refund
+                      - keyword: THEN
+                      - expression:
+                          sign_indicator: '-'
+                          column_reference:
+                            naked_identifier: Amount
+                    - else_clause:
+                        keyword: ELSE
+                        expression:
+                          column_reference:
+                            naked_identifier: Amount
+                    - keyword: END
+                  alias_expression:
+                    alias_operator:
+                      keyword: AS
+                    naked_identifier: Net
+              from_clause:
+                keyword: FROM
+                from_expression:
+                  from_expression_element:
+                    table_expression:
+                      table_reference:
+                        naked_identifier: Purchases
+              where_clause:
+                keyword: WHERE
+                expression:
+                  column_reference:
+                    naked_identifier: PurchasedAt
+                  comparison_operator:
+                  - raw_comparison_operator: '>'
+                  - raw_comparison_operator: '='
+                  function:
+                    function_name:
+                      function_name_identifier: TIMESTAMP_SUB
+                    function_contents:
+                      bracketed:
+                      - start_bracket: (
+                      - expression:
+                          function:
+                            function_name:
+                              function_name_identifier: CURRENT_TIMESTAMP
+                            function_contents:
+                              bracketed:
+                                start_bracket: (
+                                end_bracket: )
+                      - comma: ','
+                      - expression:
+                          interval_expression:
+                            keyword: INTERVAL
+                            expression:
+                              numeric_literal: '7'
+                            date_part: DAY
+                      - end_bracket: )
+            end_bracket: )
+        select_statement:
+          select_clause:
+          - keyword: SELECT
+          - select_clause_element:
+              column_reference:
+              - naked_identifier: c
+              - dot: .
+              - naked_identifier: CustomerId
+          - comma: ','
+          - select_clause_element:
+              column_reference:
+              - naked_identifier: c
+              - dot: .
+              - naked_identifier: DisplayName
+          - comma: ','
+          - select_clause_element:
+              function:
+                function_name:
+                  function_name_identifier: SUM
+                function_contents:
+                  bracketed:
+                    start_bracket: (
+                    expression:
+                      column_reference:
+                      - naked_identifier: p
+                      - dot: .
+                      - naked_identifier: Net
+                    end_bracket: )
+              alias_expression:
+                alias_operator:
+                  keyword: AS
+                naked_identifier: Total
+          from_clause:
+            keyword: FROM
+            from_expression:
+              from_expression_element:
+                table_expression:
+                  table_reference:
+                    naked_identifier: Customers
+                alias_expression:
+                  alias_operator:
+                    keyword: AS
+                  naked_identifier: c
+              join_clause:
+                keyword: JOIN
+                from_expression_element:
+                  table_expression:
+                    table_reference:
+                      naked_identifier: RecentPurchases
+                  alias_expression:
+                    alias_operator:
+                      keyword: AS
+                    naked_identifier: p
+                join_on_condition:
+                  keyword: 'ON'
+                  expression:
+                  - column_reference:
+                    - naked_identifier: c
+                    - dot: .
+                    - naked_identifier: CustomerId
+                  - comparison_operator:
+                      raw_comparison_operator: '='
+                  - column_reference:
+                    - naked_identifier: p
+                    - dot: .
+                    - naked_identifier: CustomerId
+          groupby_clause:
+          - keyword: GROUP
+          - keyword: BY
+          - column_reference:
+            - naked_identifier: c
+            - dot: .
+            - naked_identifier: CustomerId
+          - comma: ','
+          - column_reference:
+            - naked_identifier: c
+            - dot: .
+            - naked_identifier: DisplayName
+- statement_terminator: ;
+- statement:
+    drop_view_statement:
+    - keyword: DROP
+    - keyword: VIEW
+    - keyword: IF
+    - keyword: EXISTS
+    - table_reference:
+      - naked_identifier: reporting
+      - dot: .
+      - naked_identifier: RecentTotals
+- statement_terminator: ;

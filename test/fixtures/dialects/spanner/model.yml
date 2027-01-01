@@ -1,0 +1,184 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: dabc3a5487f44cb9353a9cfcf81427ea1a60eabdaa162246a5f4a56f3af8bc40
+file:
+- statement:
+    create_model_statement:
+    - keyword: CREATE
+    - keyword: MODEL
+    - object_reference:
+        naked_identifier: RiskScores
+    - keyword: INPUT
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+          naked_identifier: Amount
+          data_type:
+            data_type_identifier: FLOAT64
+      - comma: ','
+      - column_definition:
+          naked_identifier: Merchant
+          data_type:
+            data_type_identifier: STRING
+            bracketed:
+              start_bracket: (
+              keyword: MAX
+              end_bracket: )
+          options_segment:
+            keyword: OPTIONS
+            bracketed:
+              start_bracket: (
+              parameter: required
+              comparison_operator:
+                raw_comparison_operator: '='
+              boolean_literal: 'false'
+              end_bracket: )
+      - end_bracket: )
+    - keyword: OUTPUT
+    - bracketed:
+        start_bracket: (
+        column_definition:
+          naked_identifier: Score
+          data_type:
+            data_type_identifier: FLOAT64
+        end_bracket: )
+    - keyword: REMOTE
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: endpoint
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'//aiplatform.googleapis.com/projects/shop/locations/us-central1/endpoints/123'"
+        - comma: ','
+        - parameter: default_batch_size
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - numeric_literal: '16'
+        - end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_model_statement:
+    - keyword: CREATE
+    - keyword: OR
+    - keyword: REPLACE
+    - keyword: MODEL
+    - object_reference:
+        naked_identifier: Embeddings
+    - keyword: INPUT
+    - bracketed:
+        start_bracket: (
+        column_definition:
+          naked_identifier: Content
+          data_type:
+            data_type_identifier: STRING
+            bracketed:
+              start_bracket: (
+              keyword: MAX
+              end_bracket: )
+        end_bracket: )
+    - keyword: OUTPUT
+    - bracketed:
+        start_bracket: (
+        column_definition:
+          naked_identifier: VectorData
+          data_type:
+            data_type:
+              keyword: ARRAY
+              start_angle_bracket: <
+              data_type:
+                data_type_identifier: FLOAT32
+              end_angle_bracket: '>'
+        end_bracket: )
+    - keyword: REMOTE
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: endpoints
+          comparison_operator:
+            raw_comparison_operator: '='
+          array_literal:
+          - start_square_bracket: '['
+          - quoted_literal: "'//aiplatform.googleapis.com/projects/search/locations/us-central1/endpoints/101'"
+          - comma: ','
+          - quoted_literal: "'//aiplatform.googleapis.com/projects/search/locations/us-east1/endpoints/102'"
+          - end_square_bracket: ']'
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_model_statement:
+    - keyword: CREATE
+    - keyword: MODEL
+    - keyword: IF
+    - keyword: NOT
+    - keyword: EXISTS
+    - object_reference:
+        naked_identifier: QualityCheck
+    - keyword: REMOTE
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: endpoint
+          comparison_operator:
+            raw_comparison_operator: '='
+          quoted_literal: "'//aiplatform.googleapis.com/projects/sample/locations/us-east1/endpoints/100'"
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_model_statement:
+    - keyword: ALTER
+    - keyword: MODEL
+    - object_reference:
+        naked_identifier: RiskScores
+    - keyword: SET
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: default_batch_size
+          comparison_operator:
+            raw_comparison_operator: '='
+          numeric_literal: '32'
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_model_statement:
+    - keyword: ALTER
+    - keyword: MODEL
+    - keyword: IF
+    - keyword: EXISTS
+    - object_reference:
+        naked_identifier: QualityCheck
+    - keyword: SET
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: endpoint
+          comparison_operator:
+            raw_comparison_operator: '='
+          quoted_literal: "'//aiplatform.googleapis.com/projects/sample/locations/us-east1/endpoints/200'"
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    drop_model_statement:
+    - keyword: DROP
+    - keyword: MODEL
+    - keyword: IF
+    - keyword: EXISTS
+    - object_reference:
+        naked_identifier: Embeddings
+- statement_terminator: ;
+- statement:
+    drop_model_statement:
+    - keyword: DROP
+    - keyword: MODEL
+    - object_reference:
+        naked_identifier: RiskScores
+- statement_terminator: ;

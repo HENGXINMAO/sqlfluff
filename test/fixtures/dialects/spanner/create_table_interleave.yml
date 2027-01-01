@@ -1,0 +1,399 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 0fbef480484317d53ab523a77b7505e902b49a42499cd3eee178a5bfeb5f6607
+file:
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: OrderLines
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+        - naked_identifier: OrderId
+        - data_type:
+            data_type_identifier: INT64
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+        - naked_identifier: LineNo
+        - data_type:
+            data_type_identifier: INT64
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+          naked_identifier: ProductId
+          data_type:
+            data_type_identifier: INT64
+      - comma: ','
+      - column_definition:
+          naked_identifier: Quantity
+          data_type:
+            data_type_identifier: INT64
+      - comma: ','
+      - table_constraint:
+          keyword: CHECK
+          bracketed:
+            start_bracket: (
+            expression:
+            - column_reference:
+                naked_identifier: Quantity
+            - keyword: IS
+            - null_literal: 'NULL'
+            - binary_operator: OR
+            - column_reference:
+                naked_identifier: Quantity
+            - comparison_operator:
+                raw_comparison_operator: '>'
+            - numeric_literal: '0'
+            end_bracket: )
+      - comma: ','
+      - table_constraint:
+        - keyword: FOREIGN
+        - keyword: KEY
+        - bracketed:
+            start_bracket: (
+            column_reference:
+              naked_identifier: ProductId
+            end_bracket: )
+        - keyword: REFERENCES
+        - table_reference:
+            naked_identifier: Products
+        - bracketed:
+            start_bracket: (
+            column_reference:
+              naked_identifier: ProductId
+            end_bracket: )
+      - end_bracket: )
+    - keyword: PRIMARY
+    - keyword: KEY
+    - bracketed:
+      - start_bracket: (
+      - index_column_definition:
+          naked_identifier: OrderId
+      - comma: ','
+      - index_column_definition:
+          naked_identifier: LineNo
+          keyword: ASC
+      - end_bracket: )
+    - comma: ','
+    - interleave_clause:
+      - keyword: INTERLEAVE
+      - keyword: IN
+      - keyword: PARENT
+      - table_reference:
+          naked_identifier: Orders
+      - keyword: 'ON'
+      - keyword: DELETE
+      - keyword: CASCADE
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: OrderLineEvents
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+        - naked_identifier: OrderId
+        - data_type:
+            data_type_identifier: INT64
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+        - naked_identifier: LineNo
+        - data_type:
+            data_type_identifier: INT64
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+        - naked_identifier: EventTime
+        - data_type:
+            data_type_identifier: TIMESTAMP
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+        - naked_identifier: EventId
+        - data_type:
+            data_type_identifier: INT64
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+          naked_identifier: Details
+          data_type:
+            data_type_identifier: JSON
+      - comma: ','
+      - table_constraint:
+        - keyword: CONSTRAINT
+        - naked_identifier: ParentLine
+        - keyword: FOREIGN
+        - keyword: KEY
+        - bracketed:
+          - start_bracket: (
+          - column_reference:
+              naked_identifier: OrderId
+          - comma: ','
+          - column_reference:
+              naked_identifier: LineNo
+          - end_bracket: )
+        - keyword: REFERENCES
+        - table_reference:
+            naked_identifier: OrderLines
+        - bracketed:
+          - start_bracket: (
+          - column_reference:
+              naked_identifier: OrderId
+          - comma: ','
+          - column_reference:
+              naked_identifier: LineNo
+          - end_bracket: )
+        - keyword: 'ON'
+        - keyword: DELETE
+        - keyword: 'NO'
+        - keyword: ACTION
+        - keyword: ENFORCED
+      - end_bracket: )
+    - keyword: PRIMARY
+    - keyword: KEY
+    - bracketed:
+      - start_bracket: (
+      - index_column_definition:
+          naked_identifier: OrderId
+      - comma: ','
+      - index_column_definition:
+          naked_identifier: LineNo
+          keyword: ASC
+      - comma: ','
+      - index_column_definition:
+          naked_identifier: EventTime
+          keyword: DESC
+      - comma: ','
+      - index_column_definition:
+          naked_identifier: EventId
+      - end_bracket: )
+    - comma: ','
+    - interleave_clause:
+      - keyword: INTERLEAVE
+      - keyword: IN
+      - keyword: PARENT
+      - table_reference:
+          naked_identifier: OrderLines
+      - keyword: 'ON'
+      - keyword: DELETE
+      - keyword: 'NO'
+      - keyword: ACTION
+    - comma: ','
+    - row_deletion_policy:
+      - keyword: ROW
+      - keyword: DELETION
+      - keyword: POLICY
+      - bracketed:
+          start_bracket: (
+          keyword: OLDER_THAN
+          bracketed:
+          - start_bracket: (
+          - column_reference:
+              naked_identifier: EventTime
+          - comma: ','
+          - keyword: INTERVAL
+          - numeric_literal: '90'
+          - keyword: DAY
+          - end_bracket: )
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: CustomerNotes
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+        - naked_identifier: CustomerId
+        - data_type:
+            data_type_identifier: INT64
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+        - naked_identifier: NoteId
+        - data_type:
+            data_type_identifier: INT64
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+          naked_identifier: NoteBody
+          data_type:
+            data_type_identifier: STRING
+            bracketed:
+              start_bracket: (
+              keyword: MAX
+              end_bracket: )
+      - comma: ','
+      - column_definition:
+        - naked_identifier: CreatedAt
+        - data_type:
+            data_type_identifier: TIMESTAMP
+        - keyword: NOT
+        - keyword: 'NULL'
+      - end_bracket: )
+    - keyword: PRIMARY
+    - keyword: KEY
+    - bracketed:
+      - start_bracket: (
+      - index_column_definition:
+          naked_identifier: CustomerId
+      - comma: ','
+      - index_column_definition:
+          naked_identifier: NoteId
+      - end_bracket: )
+    - comma: ','
+    - interleave_clause:
+      - keyword: INTERLEAVE
+      - keyword: IN
+      - table_reference:
+          naked_identifier: Customers
+    - comma: ','
+    - row_deletion_policy:
+      - keyword: ROW
+      - keyword: DELETION
+      - keyword: POLICY
+      - bracketed:
+          start_bracket: (
+          keyword: OLDER_THAN
+          bracketed:
+          - start_bracket: (
+          - column_reference:
+              naked_identifier: CreatedAt
+          - comma: ','
+          - keyword: INTERVAL
+          - numeric_literal: '30'
+          - keyword: DAY
+          - end_bracket: )
+          end_bracket: )
+    - comma: ','
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: locality_group
+          comparison_operator:
+            raw_comparison_operator: '='
+          quoted_literal: "'cold_data'"
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Shipments
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+        - naked_identifier: ShipmentId
+        - data_type:
+            data_type_identifier: INT64
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+          naked_identifier: AddressId
+          data_type:
+            data_type_identifier: INT64
+      - comma: ','
+      - column_definition:
+          naked_identifier: CarrierId
+          data_type:
+            data_type_identifier: INT64
+      - comma: ','
+      - column_definition:
+          naked_identifier: VendorId
+          data_type:
+            data_type_identifier: INT64
+      - comma: ','
+      - table_constraint:
+        - keyword: CONSTRAINT
+        - naked_identifier: DeliveryAddress
+        - keyword: FOREIGN
+        - keyword: KEY
+        - bracketed:
+            start_bracket: (
+            column_reference:
+              naked_identifier: AddressId
+            end_bracket: )
+        - keyword: REFERENCES
+        - table_reference:
+            naked_identifier: Addresses
+        - bracketed:
+            start_bracket: (
+            column_reference:
+              naked_identifier: AddressId
+            end_bracket: )
+        - keyword: 'ON'
+        - keyword: DELETE
+        - keyword: SET
+        - keyword: 'NULL'
+      - comma: ','
+      - table_constraint:
+        - keyword: CONSTRAINT
+        - naked_identifier: CarrierReference
+        - keyword: FOREIGN
+        - keyword: KEY
+        - bracketed:
+            start_bracket: (
+            column_reference:
+              naked_identifier: CarrierId
+            end_bracket: )
+        - keyword: REFERENCES
+        - table_reference:
+            naked_identifier: Carriers
+        - bracketed:
+            start_bracket: (
+            column_reference:
+              naked_identifier: CarrierId
+            end_bracket: )
+        - keyword: NOT
+        - keyword: ENFORCED
+      - comma: ','
+      - table_constraint:
+        - keyword: FOREIGN
+        - keyword: KEY
+        - bracketed:
+            start_bracket: (
+            column_reference:
+              naked_identifier: VendorId
+            end_bracket: )
+        - keyword: REFERENCES
+        - table_reference:
+            naked_identifier: Vendors
+        - bracketed:
+            start_bracket: (
+            column_reference:
+              naked_identifier: VendorId
+            end_bracket: )
+        - keyword: 'ON'
+        - keyword: DELETE
+        - keyword: CASCADE
+      - end_bracket: )
+    - keyword: PRIMARY
+    - keyword: KEY
+    - bracketed:
+        start_bracket: (
+        index_column_definition:
+          naked_identifier: ShipmentId
+        end_bracket: )
+- statement_terminator: ;

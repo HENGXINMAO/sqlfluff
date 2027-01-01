@@ -1,0 +1,2 @@
+ALTER STATISTICS `auto_20240101_00_00_00UTC` SET OPTIONS (allow_gc = false);
+ALTER STATISTICS previous_stats SET OPTIONS (allow_gc = TRUE);

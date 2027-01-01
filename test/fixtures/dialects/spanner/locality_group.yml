@@ -1,0 +1,109 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 0cf437f970d2494e87de589e61782f57def489c16fabe3e0161ed0efd7a2376f
+file:
+- statement:
+    create_locality_group_statement:
+    - keyword: CREATE
+    - keyword: LOCALITY
+    - keyword: GROUP
+    - naked_identifier: latency_sensitive
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: storage
+          comparison_operator:
+            raw_comparison_operator: '='
+          quoted_literal: "'ssd'"
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_locality_group_statement:
+    - keyword: CREATE
+    - keyword: LOCALITY
+    - keyword: GROUP
+    - naked_identifier: historical
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: storage
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'ssd'"
+        - comma: ','
+        - parameter: ssd_to_hdd_spill_timespan
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'30d'"
+        - end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_locality_group_statement:
+    - keyword: ALTER
+    - keyword: LOCALITY
+    - keyword: GROUP
+    - naked_identifier: historical
+    - keyword: SET
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: storage
+          comparison_operator:
+            raw_comparison_operator: '='
+          quoted_literal: "'hdd'"
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    drop_locality_group_statement:
+    - keyword: DROP
+    - keyword: LOCALITY
+    - keyword: GROUP
+    - naked_identifier: historical
+- statement_terminator: ;
+- statement:
+    create_placement_statement:
+    - keyword: CREATE
+    - keyword: PLACEMENT
+    - naked_identifier: east_data
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: instance_partition
+          comparison_operator:
+            raw_comparison_operator: '='
+          quoted_literal: "'east'"
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_placement_statement:
+    - keyword: CREATE
+    - keyword: PLACEMENT
+    - naked_identifier: west_data
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: instance_partition
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'west'"
+        - comma: ','
+        - parameter: default_leader
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'us-west1'"
+        - end_bracket: )
+- statement_terminator: ;
+- statement:
+    drop_placement_statement:
+    - keyword: DROP
+    - keyword: PLACEMENT
+    - naked_identifier: east_data
+- statement_terminator: ;

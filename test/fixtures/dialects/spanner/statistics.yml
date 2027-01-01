@@ -1,0 +1,39 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 565c91b8f051584d036a98d9bdd65ebd93ec1000252dd096a970b1fb3292b159
+file:
+- statement:
+    alter_statistics_statement:
+    - keyword: ALTER
+    - keyword: STATISTICS
+    - quoted_identifier: '`auto_20240101_00_00_00UTC`'
+    - keyword: SET
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: allow_gc
+          comparison_operator:
+            raw_comparison_operator: '='
+          boolean_literal: 'false'
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_statistics_statement:
+    - keyword: ALTER
+    - keyword: STATISTICS
+    - naked_identifier: previous_stats
+    - keyword: SET
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: allow_gc
+          comparison_operator:
+            raw_comparison_operator: '='
+          boolean_literal: 'TRUE'
+          end_bracket: )
+- statement_terminator: ;

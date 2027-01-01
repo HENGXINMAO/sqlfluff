@@ -1,0 +1,193 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: b0d95210e796a0c333f8f29ee777e53b3f8476ca1c3d60495d0a06148f38eb45
+file:
+- statement:
+    select_statement:
+      select_clause:
+      - keyword: SELECT
+      - select_clause_element:
+          column_reference:
+            naked_identifier: PaymentId
+      - comma: ','
+      - select_clause_element:
+          column_reference:
+            naked_identifier: Score
+      from_clause:
+        keyword: FROM
+        from_expression:
+          from_expression_element:
+            table_expression:
+              function:
+                function_name:
+                  naked_identifier: ML
+                  dot: .
+                  function_name_identifier: PREDICT
+                function_contents:
+                  bracketed:
+                  - start_bracket: (
+                  - keyword: MODEL
+                  - model_reference:
+                      naked_identifier: RiskScores
+                  - comma: ','
+                  - keyword: TABLE
+                  - table_reference:
+                      naked_identifier: Payments
+                  - end_bracket: )
+      where_clause:
+        keyword: WHERE
+        expression:
+          column_reference:
+            naked_identifier: Score
+          comparison_operator:
+            raw_comparison_operator: '>'
+          parameterized_expression:
+            at_sign_literal: '@threshold'
+- statement_terminator: ;
+- statement:
+    insert_statement:
+    - keyword: INSERT
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: ProductVectors
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: ProductId
+      - comma: ','
+      - column_reference:
+          naked_identifier: Embedding
+      - end_bracket: )
+    - select_statement:
+        select_clause:
+        - keyword: SELECT
+        - select_clause_element:
+            column_reference:
+              naked_identifier: ProductId
+        - comma: ','
+        - select_clause_element:
+            column_reference:
+              naked_identifier: VectorData
+        from_clause:
+          keyword: FROM
+          from_expression:
+            ml_table_expression:
+              keyword: ML
+              dot: .
+              naked_identifier: PREDICT
+              bracketed:
+                start_bracket: (
+                keyword: MODEL
+                object_reference:
+                  naked_identifier: Embeddings
+                comma: ','
+                bracketed:
+                  start_bracket: (
+                  select_statement:
+                    select_clause:
+                    - keyword: SELECT
+                    - select_clause_element:
+                        column_reference:
+                          naked_identifier: ProductId
+                    - comma: ','
+                    - select_clause_element:
+                        column_reference:
+                          naked_identifier: Description
+                        alias_expression:
+                          alias_operator:
+                            keyword: AS
+                          naked_identifier: Content
+                    from_clause:
+                      keyword: FROM
+                      from_expression:
+                        from_expression_element:
+                          table_expression:
+                            table_reference:
+                              naked_identifier: Products
+                    where_clause:
+                      keyword: WHERE
+                      expression:
+                        column_reference:
+                          naked_identifier: Active
+                  end_bracket: )
+                end_bracket: )
+- statement_terminator: ;
+- statement:
+    select_statement:
+      select_clause:
+      - keyword: SELECT
+      - select_clause_element:
+          column_reference:
+          - naked_identifier: p
+          - dot: .
+          - naked_identifier: ProductId
+      - comma: ','
+      - select_clause_element:
+          column_reference:
+          - naked_identifier: p
+          - dot: .
+          - naked_identifier: DisplayName
+      from_clause:
+        keyword: FROM
+        from_expression:
+          from_expression_element:
+            table_expression:
+              table_reference:
+                naked_identifier: Products
+              hint:
+                at_sign: '@'
+                start_curly_bracket: '{'
+                parameter: FORCE_INDEX
+                comparison_operator:
+                  raw_comparison_operator: '='
+                naked_identifier: ProductEmbeddings
+                end_curly_bracket: '}'
+            alias_expression:
+              alias_operator:
+                keyword: AS
+              naked_identifier: p
+      where_clause:
+        keyword: WHERE
+        expression:
+        - column_reference:
+          - naked_identifier: p
+          - dot: .
+          - naked_identifier: Embedding
+        - keyword: IS
+        - keyword: NOT
+        - null_literal: 'NULL'
+      orderby_clause:
+      - keyword: ORDER
+      - keyword: BY
+      - expression:
+          function:
+            function_name:
+              function_name_identifier: APPROX_COSINE_DISTANCE
+            function_contents:
+              bracketed:
+              - start_bracket: (
+              - expression:
+                  parameterized_expression:
+                    at_sign_literal: '@query_vector'
+              - comma: ','
+              - expression:
+                  column_reference:
+                  - naked_identifier: p
+                  - dot: .
+                  - naked_identifier: Embedding
+              - comma: ','
+              - named_argument:
+                  naked_identifier: options
+                  right_arrow: =>
+                  expression:
+                    data_type:
+                      data_type_identifier: JSON
+                    quoted_literal: "'{\"num_leaves_to_search\": 20}'"
+              - end_bracket: )
+      limit_clause:
+        keyword: LIMIT
+        numeric_literal: '10'
+- statement_terminator: ;

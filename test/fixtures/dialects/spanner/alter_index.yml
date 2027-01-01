@@ -1,0 +1,68 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 046ba2fcb9ee632e60128387de2d2e2d77f9ee8a9ceebf6b42a5398430279d82
+file:
+- statement:
+    alter_index_statement:
+    - keyword: ALTER
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ByEmail
+    - keyword: ADD
+    - keyword: STORED
+    - keyword: COLUMN
+    - column_reference:
+        naked_identifier: FullName
+- statement_terminator: ;
+- statement:
+    alter_index_statement:
+    - keyword: ALTER
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ByEmail
+    - keyword: DROP
+    - keyword: STORED
+    - keyword: COLUMN
+    - column_reference:
+        naked_identifier: FullName
+- statement_terminator: ;
+- statement:
+    alter_index_statement:
+    - keyword: ALTER
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ByExternalId
+    - keyword: ADD
+    - keyword: STORED
+    - keyword: COLUMN
+    - column_reference:
+        naked_identifier: LastChanged
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: locality_group
+          comparison_operator:
+            raw_comparison_operator: '='
+          quoted_literal: "'cold_data'"
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    drop_index_statement:
+    - keyword: DROP
+    - keyword: INDEX
+    - keyword: IF
+    - keyword: EXISTS
+    - index_reference:
+        naked_identifier: ByExternalId
+- statement_terminator: ;
+- statement:
+    drop_index_statement:
+    - keyword: DROP
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ProductsByCategory
+- statement_terminator: ;

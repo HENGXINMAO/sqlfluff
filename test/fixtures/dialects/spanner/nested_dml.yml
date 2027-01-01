@@ -1,0 +1,286 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: ea17b164bdc30d453eca6472425d6759b5a85310c942ffd855baff72a5dbc96b
+file:
+- statement:
+    insert_statement:
+    - keyword: INSERT
+    - keyword: OR
+    - keyword: UPDATE
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: OrderTotals
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: OrderId
+      - comma: ','
+      - column_reference:
+          naked_identifier: Total
+      - end_bracket: )
+    - select_statement:
+        select_clause:
+        - keyword: SELECT
+        - select_clause_element:
+            column_reference:
+            - naked_identifier: o
+            - dot: .
+            - naked_identifier: OrderId
+        - comma: ','
+        - select_clause_element:
+            function:
+              function_name:
+                function_name_identifier: SUM
+              function_contents:
+                bracketed:
+                  start_bracket: (
+                  expression:
+                    case_expression:
+                    - keyword: CASE
+                    - when_clause:
+                      - keyword: WHEN
+                      - expression:
+                          column_reference:
+                          - naked_identifier: li
+                          - dot: .
+                          - naked_identifier: Cancelled
+                      - keyword: THEN
+                      - expression:
+                          numeric_literal: '0'
+                    - else_clause:
+                        keyword: ELSE
+                        expression:
+                          column_reference:
+                          - naked_identifier: li
+                          - dot: .
+                          - naked_identifier: Amount
+                    - keyword: END
+                  end_bracket: )
+        from_clause:
+          keyword: FROM
+          from_expression:
+            from_expression_element:
+              table_expression:
+                table_reference:
+                  naked_identifier: Orders
+              alias_expression:
+                alias_operator:
+                  keyword: AS
+                naked_identifier: o
+            join_clause:
+              keyword: JOIN
+              from_expression_element:
+                table_expression:
+                  table_reference:
+                    naked_identifier: LineItems
+                alias_expression:
+                  alias_operator:
+                    keyword: AS
+                  naked_identifier: li
+              join_on_condition:
+                keyword: 'ON'
+                expression:
+                - column_reference:
+                  - naked_identifier: o
+                  - dot: .
+                  - naked_identifier: OrderId
+                - comparison_operator:
+                    raw_comparison_operator: '='
+                - column_reference:
+                  - naked_identifier: li
+                  - dot: .
+                  - naked_identifier: OrderId
+        where_clause:
+          keyword: WHERE
+          expression:
+            column_reference:
+            - naked_identifier: o
+            - dot: .
+            - naked_identifier: CustomerId
+            comparison_operator:
+              raw_comparison_operator: '='
+            parameterized_expression:
+              at_sign_literal: '@customer_id'
+        groupby_clause:
+        - keyword: GROUP
+        - keyword: BY
+        - column_reference:
+          - naked_identifier: o
+          - dot: .
+          - naked_identifier: OrderId
+    - returning_clause:
+      - keyword: THEN
+      - keyword: RETURN
+      - keyword: WITH
+      - keyword: ACTION
+      - alias_expression:
+          alias_operator:
+            keyword: AS
+          naked_identifier: Operation
+      - select_clause_element:
+          column_reference:
+            naked_identifier: OrderId
+      - comma: ','
+      - select_clause_element:
+          column_reference:
+            naked_identifier: Total
+- statement_terminator: ;
+- statement:
+    update_statement:
+      keyword: UPDATE
+      table_reference:
+        naked_identifier: Orders
+      alias_expression:
+        alias_operator:
+          keyword: AS
+        naked_identifier: o
+      set_clause_list:
+        keyword: SET
+        set_clause:
+          column_reference:
+            naked_identifier: Status
+          comparison_operator:
+            raw_comparison_operator: '='
+          expression:
+            case_expression:
+            - keyword: CASE
+            - when_clause:
+              - keyword: WHEN
+              - expression:
+                - column_reference:
+                  - naked_identifier: o
+                  - dot: .
+                  - naked_identifier: DeliveredAt
+                - keyword: IS
+                - keyword: NOT
+                - null_literal: 'NULL'
+              - keyword: THEN
+              - expression:
+                  quoted_literal: "'complete'"
+            - else_clause:
+                keyword: ELSE
+                expression:
+                  quoted_literal: "'open'"
+            - keyword: END
+      where_clause:
+        keyword: WHERE
+        expression:
+          column_reference:
+          - naked_identifier: o
+          - dot: .
+          - naked_identifier: CustomerId
+          keyword: IN
+          bracketed:
+            start_bracket: (
+            select_statement:
+              select_clause:
+                keyword: SELECT
+                select_clause_element:
+                  column_reference:
+                    naked_identifier: CustomerId
+              from_clause:
+                keyword: FROM
+                from_expression:
+                  from_expression_element:
+                    table_expression:
+                      table_reference:
+                        naked_identifier: Customers
+              where_clause:
+                keyword: WHERE
+                expression:
+                  column_reference:
+                    naked_identifier: Region
+                  comparison_operator:
+                    raw_comparison_operator: '='
+                  parameterized_expression:
+                    at_sign_literal: '@region'
+            end_bracket: )
+      returning_clause:
+      - keyword: THEN
+      - keyword: RETURN
+      - select_clause_element:
+          column_reference:
+            naked_identifier: OrderId
+      - comma: ','
+      - select_clause_element:
+          expression:
+            case_expression:
+            - keyword: CASE
+            - when_clause:
+              - keyword: WHEN
+              - expression:
+                  column_reference:
+                    naked_identifier: Status
+                  comparison_operator:
+                    raw_comparison_operator: '='
+                  quoted_literal: "'complete'"
+              - keyword: THEN
+              - expression:
+                  boolean_literal: 'TRUE'
+            - else_clause:
+                keyword: ELSE
+                expression:
+                  boolean_literal: 'FALSE'
+            - keyword: END
+          alias_expression:
+            alias_operator:
+              keyword: AS
+            naked_identifier: Done
+- statement_terminator: ;
+- statement:
+    delete_statement:
+    - keyword: DELETE
+    - keyword: FROM
+    - table_reference:
+        naked_identifier: LineItems
+    - where_clause:
+        keyword: WHERE
+        expression:
+        - keyword: NOT
+        - keyword: EXISTS
+        - bracketed:
+            start_bracket: (
+            select_statement:
+              select_clause:
+                keyword: SELECT
+                select_clause_element:
+                  numeric_literal: '1'
+              from_clause:
+                keyword: FROM
+                from_expression:
+                  from_expression_element:
+                    table_expression:
+                      table_reference:
+                        naked_identifier: Orders
+                    alias_expression:
+                      alias_operator:
+                        keyword: AS
+                      naked_identifier: o
+              where_clause:
+                keyword: WHERE
+                expression:
+                - column_reference:
+                  - naked_identifier: o
+                  - dot: .
+                  - naked_identifier: OrderId
+                - comparison_operator:
+                    raw_comparison_operator: '='
+                - column_reference:
+                  - naked_identifier: LineItems
+                  - dot: .
+                  - naked_identifier: OrderId
+            end_bracket: )
+    - returning_clause:
+      - keyword: THEN
+      - keyword: RETURN
+      - select_clause_element:
+          column_reference:
+            naked_identifier: OrderId
+      - comma: ','
+      - select_clause_element:
+          column_reference:
+            naked_identifier: ProductId
+- statement_terminator: ;

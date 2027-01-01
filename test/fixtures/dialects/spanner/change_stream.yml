@@ -1,0 +1,273 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: cb8c527e7f97459603031f3b89c29c93351f38d0fd3bbf18291d09981c828bb8
+file:
+- statement:
+    create_change_stream_statement:
+    - keyword: CREATE
+    - keyword: CHANGE
+    - keyword: STREAM
+    - object_reference:
+        naked_identifier: OrderHistory
+    - change_stream_for_clause:
+      - keyword: FOR
+      - keyword: ALL
+- statement_terminator: ;
+- statement:
+    create_change_stream_statement:
+    - keyword: CREATE
+    - keyword: CHANGE
+    - keyword: STREAM
+    - keyword: IF
+    - keyword: NOT
+    - keyword: EXISTS
+    - object_reference:
+        naked_identifier: UnconfiguredStream
+- statement_terminator: ;
+- statement:
+    create_change_stream_statement:
+    - keyword: CREATE
+    - keyword: CHANGE
+    - keyword: STREAM
+    - object_reference:
+        naked_identifier: SummaryStream
+    - change_stream_for_clause:
+      - keyword: FOR
+      - table_reference:
+          naked_identifier: Orders
+      - bracketed:
+          start_bracket: (
+          end_bracket: )
+      - comma: ','
+      - table_reference:
+          naked_identifier: Customers
+      - bracketed:
+        - start_bracket: (
+        - column_reference:
+            naked_identifier: CustomerIdHash
+        - comma: ','
+        - column_reference:
+            naked_identifier: ContactName
+        - end_bracket: )
+      - comma: ','
+      - table_reference:
+          naked_identifier: OrderLines
+- statement_terminator: ;
+- statement:
+    create_change_stream_statement:
+    - keyword: CREATE
+    - keyword: CHANGE
+    - keyword: STREAM
+    - object_reference:
+        naked_identifier: InventoryDeltas
+    - change_stream_for_clause:
+      - keyword: FOR
+      - table_reference:
+        - naked_identifier: catalog
+        - dot: .
+        - naked_identifier: Stock
+      - bracketed:
+        - start_bracket: (
+        - column_reference:
+            naked_identifier: Quantity
+        - comma: ','
+        - column_reference:
+            naked_identifier: Price
+        - end_bracket: )
+      - comma: ','
+      - table_reference:
+        - naked_identifier: catalog
+        - dot: .
+        - naked_identifier: Products
+      - bracketed:
+          start_bracket: (
+          end_bracket: )
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: value_capture_type
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'OLD_AND_NEW_VALUES'"
+        - comma: ','
+        - parameter: retention_period
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'3d'"
+        - comma: ','
+        - parameter: exclude_ttl_deletes
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - boolean_literal: 'true'
+        - comma: ','
+        - parameter: allow_txn_exclusion
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - boolean_literal: 'false'
+        - end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_change_stream_statement:
+    - keyword: CREATE
+    - keyword: CHANGE
+    - keyword: STREAM
+    - object_reference:
+        naked_identifier: ArchivedUpdates
+    - change_stream_for_clause:
+      - keyword: FOR
+      - keyword: ALL
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: exclude_insert
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - boolean_literal: 'true'
+        - comma: ','
+        - parameter: exclude_delete
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - boolean_literal: 'true'
+        - end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_change_stream_statement:
+    - keyword: CREATE
+    - keyword: CHANGE
+    - keyword: STREAM
+    - object_reference:
+        naked_identifier: AuditStream
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: value_capture_type
+          comparison_operator:
+            raw_comparison_operator: '='
+          quoted_literal: "'NEW_ROW'"
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_change_stream_statement:
+    - keyword: ALTER
+    - keyword: CHANGE
+    - keyword: STREAM
+    - object_reference:
+        naked_identifier: UnconfiguredStream
+    - keyword: SET
+    - change_stream_for_clause:
+      - keyword: FOR
+      - keyword: ALL
+- statement_terminator: ;
+- statement:
+    alter_change_stream_statement:
+    - keyword: ALTER
+    - keyword: CHANGE
+    - keyword: STREAM
+    - object_reference:
+        naked_identifier: SummaryStream
+    - keyword: SET
+    - change_stream_for_clause:
+      - keyword: FOR
+      - table_reference:
+          naked_identifier: Orders
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: Units
+          end_bracket: )
+      - comma: ','
+      - table_reference:
+          naked_identifier: Customers
+      - bracketed:
+          start_bracket: (
+          end_bracket: )
+      - comma: ','
+      - table_reference:
+          naked_identifier: OrderLines
+- statement_terminator: ;
+- statement:
+    alter_change_stream_statement:
+    - keyword: ALTER
+    - keyword: CHANGE
+    - keyword: STREAM
+    - object_reference:
+        naked_identifier: SummaryStream
+    - keyword: DROP
+    - keyword: FOR
+    - keyword: ALL
+- statement_terminator: ;
+- statement:
+    alter_change_stream_statement:
+    - keyword: ALTER
+    - keyword: CHANGE
+    - keyword: STREAM
+    - object_reference:
+        naked_identifier: InventoryDeltas
+    - keyword: SET
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: value_capture_type
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'NEW_ROW_AND_OLD_VALUES'"
+        - comma: ','
+        - parameter: retention_period
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - null_literal: 'NULL'
+        - end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_change_stream_statement:
+    - keyword: ALTER
+    - keyword: CHANGE
+    - keyword: STREAM
+    - object_reference:
+        naked_identifier: ArchivedUpdates
+    - keyword: SET
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: exclude_update
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - boolean_literal: 'false'
+        - comma: ','
+        - parameter: exclude_insert
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - null_literal: 'null'
+        - comma: ','
+        - parameter: allow_txn_exclusion
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - boolean_literal: 'true'
+        - end_bracket: )
+- statement_terminator: ;
+- statement:
+    drop_change_stream_statement:
+    - keyword: DROP
+    - keyword: CHANGE
+    - keyword: STREAM
+    - object_reference:
+        naked_identifier: SummaryStream
+- statement_terminator: ;
+- statement:
+    drop_change_stream_statement:
+    - keyword: DROP
+    - keyword: CHANGE
+    - keyword: STREAM
+    - keyword: IF
+    - keyword: EXISTS
+    - object_reference:
+        naked_identifier: InventoryDeltas
+- statement_terminator: ;

@@ -1,0 +1,245 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 50c1bd3bfbb62d1626063bdd7075900462adfd315789d6a7f73a4f03798ffe91
+file:
+- statement:
+    create_search_index_statement:
+    - keyword: CREATE
+    - keyword: SEARCH
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ArticleSearch
+    - keyword: 'ON'
+    - table_reference:
+        naked_identifier: Articles
+    - bracketed:
+        start_bracket: (
+        column_reference:
+          naked_identifier: BodyTokens
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_search_index_statement:
+    - keyword: CREATE
+    - keyword: SEARCH
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ArticleByTenant
+    - keyword: 'ON'
+    - table_reference:
+        naked_identifier: Articles
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: TitleTokens
+      - comma: ','
+      - column_reference:
+          naked_identifier: BodyTokens
+      - end_bracket: )
+    - keyword: STORING
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: AuthorId
+      - comma: ','
+      - column_reference:
+          naked_identifier: PublishedAt
+      - end_bracket: )
+    - keyword: PARTITION
+    - keyword: BY
+    - column_reference:
+        naked_identifier: TenantId
+    - comma: ','
+    - column_reference:
+        naked_identifier: Locale
+    - keyword: ORDER
+    - keyword: BY
+    - index_column_definition:
+        naked_identifier: PublishedAt
+        keyword: DESC
+    - where_clause:
+      - keyword: WHERE
+      - column_reference:
+          naked_identifier: PublishedAt
+      - keyword: IS
+      - keyword: NOT
+      - keyword: 'NULL'
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: sort_order_sharding
+          comparison_operator:
+            raw_comparison_operator: '='
+          boolean_literal: 'true'
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_search_index_statement:
+    - keyword: CREATE
+    - keyword: SEARCH
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ArticlesByAuthor
+    - keyword: 'ON'
+    - table_reference:
+        naked_identifier: Articles
+    - bracketed:
+        start_bracket: (
+        column_reference:
+          naked_identifier: TitleTokens
+        end_bracket: )
+    - keyword: PARTITION
+    - keyword: BY
+    - column_reference:
+        naked_identifier: AuthorId
+    - comma: ','
+    - interleave_clause:
+      - keyword: INTERLEAVE
+      - keyword: IN
+      - table_reference:
+          naked_identifier: Authors
+- statement_terminator: ;
+- statement:
+    create_search_index_statement:
+    - keyword: CREATE
+    - keyword: SEARCH
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: DocumentTags
+    - keyword: 'ON'
+    - table_reference:
+        naked_identifier: Documents
+    - bracketed:
+        start_bracket: (
+        column_reference:
+          naked_identifier: TagTokens
+        end_bracket: )
+    - keyword: UNNEST
+    - bracketed:
+        start_bracket: (
+        column_reference:
+          naked_identifier: Tags
+        end_bracket: )
+    - keyword: AS
+    - naked_identifier: TagName
+    - keyword: PARTITION
+    - keyword: BY
+    - column_reference:
+        naked_identifier: TagName
+- statement_terminator: ;
+- statement:
+    create_search_index_statement:
+    - keyword: CREATE
+    - keyword: SEARCH
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: MessagesByRoom
+    - keyword: 'ON'
+    - table_reference:
+        naked_identifier: Messages
+    - bracketed:
+        start_bracket: (
+        column_reference:
+          naked_identifier: TextTokens
+        end_bracket: )
+    - keyword: STORING
+    - bracketed:
+        start_bracket: (
+        column_reference:
+          naked_identifier: CreatedAt
+        end_bracket: )
+    - keyword: PARTITION
+    - keyword: BY
+    - column_reference:
+        naked_identifier: RoomId
+    - keyword: ORDER
+    - keyword: BY
+    - index_column_definition:
+        naked_identifier: CreatedAt
+        keyword: ASC
+    - where_clause:
+      - keyword: WHERE
+      - column_reference:
+          naked_identifier: RoomId
+      - keyword: IS
+      - keyword: NOT
+      - keyword: 'NULL'
+      - keyword: AND
+      - column_reference:
+          naked_identifier: CreatedAt
+      - keyword: IS
+      - keyword: NOT
+      - keyword: 'NULL'
+- statement_terminator: ;
+- statement:
+    alter_search_index_statement:
+    - keyword: ALTER
+    - keyword: SEARCH
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ArticleSearch
+    - keyword: ADD
+    - keyword: COLUMN
+    - column_reference:
+        naked_identifier: TitleTokens
+- statement_terminator: ;
+- statement:
+    alter_search_index_statement:
+    - keyword: ALTER
+    - keyword: SEARCH
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ArticleSearch
+    - keyword: DROP
+    - keyword: COLUMN
+    - column_reference:
+        naked_identifier: TitleTokens
+- statement_terminator: ;
+- statement:
+    alter_search_index_statement:
+    - keyword: ALTER
+    - keyword: SEARCH
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ArticleSearch
+    - keyword: ADD
+    - keyword: STORED
+    - keyword: COLUMN
+    - column_reference:
+        naked_identifier: Locale
+- statement_terminator: ;
+- statement:
+    alter_search_index_statement:
+    - keyword: ALTER
+    - keyword: SEARCH
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ArticleSearch
+    - keyword: DROP
+    - keyword: STORED
+    - keyword: COLUMN
+    - column_reference:
+        naked_identifier: Locale
+- statement_terminator: ;
+- statement:
+    drop_search_index_statement:
+    - keyword: DROP
+    - keyword: SEARCH
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ArticleSearch
+- statement_terminator: ;
+- statement:
+    drop_search_index_statement:
+    - keyword: DROP
+    - keyword: SEARCH
+    - keyword: INDEX
+    - keyword: IF
+    - keyword: EXISTS
+    - index_reference:
+        naked_identifier: ArticleByTenant
+- statement_terminator: ;

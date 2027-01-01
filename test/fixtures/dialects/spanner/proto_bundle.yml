@@ -1,0 +1,142 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 9671bb596f4260f4e8e42ad7642a7e85b02d33124a71885fd8ae93ec700d9bfe
+file:
+- statement:
+    create_proto_bundle_statement:
+    - keyword: CREATE
+    - keyword: PROTO
+    - keyword: BUNDLE
+    - bracketed:
+      - start_bracket: (
+      - object_reference:
+        - naked_identifier: shipping
+        - dot: .
+        - naked_identifier: v2
+        - dot: .
+        - naked_identifier: Address
+      - comma: ','
+      - object_reference:
+        - naked_identifier: shipping
+        - dot: .
+        - naked_identifier: v2
+        - dot: .
+        - naked_identifier: Address
+        - dot: .
+        - naked_identifier: Country
+      - comma: ','
+      - object_reference:
+        - naked_identifier: shipping
+        - dot: .
+        - naked_identifier: v2
+        - dot: .
+        - naked_identifier: Parcel
+      - end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_proto_bundle_statement:
+    - keyword: ALTER
+    - keyword: PROTO
+    - keyword: BUNDLE
+    - keyword: INSERT
+    - bracketed:
+        start_bracket: (
+        object_reference:
+        - naked_identifier: shipping
+        - dot: .
+        - naked_identifier: v2
+        - dot: .
+        - naked_identifier: Warehouse
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_proto_bundle_statement:
+    - keyword: ALTER
+    - keyword: PROTO
+    - keyword: BUNDLE
+    - keyword: UPDATE
+    - bracketed:
+      - start_bracket: (
+      - object_reference:
+        - naked_identifier: shipping
+        - dot: .
+        - naked_identifier: v2
+        - dot: .
+        - naked_identifier: Parcel
+      - comma: ','
+      - object_reference:
+        - naked_identifier: shipping
+        - dot: .
+        - naked_identifier: v2
+        - dot: .
+        - naked_identifier: Address
+      - end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_proto_bundle_statement:
+    - keyword: ALTER
+    - keyword: PROTO
+    - keyword: BUNDLE
+    - keyword: DELETE
+    - bracketed:
+        start_bracket: (
+        object_reference:
+        - naked_identifier: shipping
+        - dot: .
+        - naked_identifier: v2
+        - dot: .
+        - naked_identifier: Warehouse
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_proto_bundle_statement:
+    - keyword: ALTER
+    - keyword: PROTO
+    - keyword: BUNDLE
+    - keyword: INSERT
+    - bracketed:
+      - start_bracket: (
+      - object_reference:
+        - naked_identifier: shipping
+        - dot: .
+        - naked_identifier: v2
+        - dot: .
+        - naked_identifier: Tracking
+      - comma: ','
+      - object_reference:
+        - naked_identifier: shipping
+        - dot: .
+        - naked_identifier: v2
+        - dot: .
+        - naked_identifier: Item
+      - end_bracket: )
+    - keyword: UPDATE
+    - bracketed:
+        start_bracket: (
+        object_reference:
+        - naked_identifier: shipping
+        - dot: .
+        - naked_identifier: v2
+        - dot: .
+        - naked_identifier: Address
+        end_bracket: )
+    - keyword: DELETE
+    - bracketed:
+        start_bracket: (
+        object_reference:
+        - naked_identifier: shipping
+        - dot: .
+        - naked_identifier: v2
+        - dot: .
+        - naked_identifier: Parcel
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    drop_proto_bundle_statement:
+    - keyword: DROP
+    - keyword: PROTO
+    - keyword: BUNDLE
+- statement_terminator: ;

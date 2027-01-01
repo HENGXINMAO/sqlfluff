@@ -1,0 +1,449 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: db6d227d60f726cb55000814ea2d6eb8557c4fa762ed177d1cba19769d7ccb26
+file:
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Tickets
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+        - naked_identifier: TicketId
+        - data_type:
+            data_type_identifier: INT64
+        - keyword: GENERATED
+        - keyword: BY
+        - keyword: DEFAULT
+        - keyword: AS
+        - keyword: IDENTITY
+        - keyword: PRIMARY
+        - keyword: KEY
+      - comma: ','
+      - column_definition:
+        - naked_identifier: Title
+        - data_type:
+            data_type_identifier: STRING
+            bracketed:
+              start_bracket: (
+              keyword: MAX
+              end_bracket: )
+        - keyword: NOT
+        - keyword: 'NULL'
+      - end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Reservations
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+        - naked_identifier: ReservationId
+        - data_type:
+            data_type_identifier: INT64
+        - keyword: GENERATED
+        - keyword: BY
+        - keyword: DEFAULT
+        - keyword: AS
+        - keyword: IDENTITY
+        - bracketed:
+          - start_bracket: (
+          - keyword: BIT_REVERSED_POSITIVE
+          - skip_range:
+            - keyword: SKIP
+            - keyword: RANGE
+            - numeric_literal: '1'
+            - comma: ','
+            - numeric_literal: '999'
+          - keyword: START
+          - keyword: COUNTER
+          - keyword: WITH
+          - numeric_literal: '1000'
+          - end_bracket: )
+      - comma: ','
+      - column_definition:
+        - naked_identifier: OpenedAt
+        - data_type:
+            data_type_identifier: TIMESTAMP
+        - keyword: NOT
+        - keyword: 'NULL'
+        - keyword: DEFAULT
+        - bracketed:
+            start_bracket: (
+            expression:
+              function:
+                function_name:
+                  function_name_identifier: CURRENT_TIMESTAMP
+                function_contents:
+                  bracketed:
+                    start_bracket: (
+                    end_bracket: )
+            end_bracket: )
+      - comma: ','
+      - column_definition:
+        - naked_identifier: ChangedAt
+        - data_type:
+            data_type_identifier: TIMESTAMP
+        - keyword: DEFAULT
+        - bracketed:
+            start_bracket: (
+            expression:
+              function:
+                function_name:
+                  function_name_identifier: CURRENT_TIMESTAMP
+                function_contents:
+                  bracketed:
+                    start_bracket: (
+                    end_bracket: )
+            end_bracket: )
+        - keyword: 'ON'
+        - keyword: UPDATE
+        - bracketed:
+            start_bracket: (
+            expression:
+              function:
+                function_name:
+                  function_name_identifier: CURRENT_TIMESTAMP
+                function_contents:
+                  bracketed:
+                    start_bracket: (
+                    end_bracket: )
+            end_bracket: )
+      - comma: ','
+      - column_definition:
+        - naked_identifier: Units
+        - data_type:
+            data_type_identifier: INT64
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+        - naked_identifier: UnitPrice
+        - data_type:
+            data_type_identifier: NUMERIC
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+        - naked_identifier: Total
+        - data_type:
+            data_type_identifier: NUMERIC
+        - keyword: AS
+        - bracketed:
+            start_bracket: (
+            expression:
+            - column_reference:
+                naked_identifier: Units
+            - binary_operator: '*'
+            - column_reference:
+                naked_identifier: UnitPrice
+            end_bracket: )
+        - keyword: STORED
+      - comma: ','
+      - column_definition:
+          naked_identifier: Priority
+          data_type:
+            data_type_identifier: STRING
+            bracketed_arguments:
+              bracketed:
+                start_bracket: (
+                numeric_literal: '16'
+                end_bracket: )
+          keyword: AS
+          bracketed:
+            start_bracket: (
+            expression:
+              case_expression:
+              - keyword: CASE
+              - when_clause:
+                - keyword: WHEN
+                - expression:
+                    column_reference:
+                      naked_identifier: Units
+                    comparison_operator:
+                      raw_comparison_operator: '>'
+                    numeric_literal: '100'
+                - keyword: THEN
+                - expression:
+                    quoted_literal: "'bulk'"
+              - else_clause:
+                  keyword: ELSE
+                  expression:
+                    quoted_literal: "'normal'"
+              - keyword: END
+            end_bracket: )
+      - end_bracket: )
+    - keyword: PRIMARY
+    - keyword: KEY
+    - bracketed:
+        start_bracket: (
+        index_column_definition:
+          naked_identifier: ReservationId
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Counters
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+          naked_identifier: CounterId
+          data_type:
+            data_type_identifier: INT64
+          keyword: AUTO_INCREMENT
+      - comma: ','
+      - column_definition:
+          naked_identifier: Caption
+          data_type:
+            data_type_identifier: STRING
+            bracketed_arguments:
+              bracketed:
+                start_bracket: (
+                numeric_literal: '32'
+                end_bracket: )
+          keyword: DEFAULT
+          bracketed:
+            start_bracket: (
+            expression:
+              quoted_literal: "'counter'"
+            end_bracket: )
+      - end_bracket: )
+    - keyword: PRIMARY
+    - keyword: KEY
+    - bracketed:
+        start_bracket: (
+        index_column_definition:
+          naked_identifier: CounterId
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: BlogPosts
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+        - naked_identifier: PostId
+        - data_type:
+            data_type_identifier: INT64
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+        - naked_identifier: Title
+        - data_type:
+            data_type_identifier: STRING
+            bracketed:
+              start_bracket: (
+              keyword: MAX
+              end_bracket: )
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+          naked_identifier: Body
+          data_type:
+            data_type_identifier: STRING
+            bracketed:
+              start_bracket: (
+              keyword: MAX
+              end_bracket: )
+      - comma: ','
+      - column_definition:
+          naked_identifier: Locale
+          data_type:
+            data_type_identifier: STRING
+            bracketed_arguments:
+              bracketed:
+                start_bracket: (
+                numeric_literal: '10'
+                end_bracket: )
+      - comma: ','
+      - column_definition:
+          naked_identifier: IsPublished
+          data_type:
+            data_type_identifier: BOOL
+          keyword: DEFAULT
+          bracketed:
+            start_bracket: (
+            expression:
+              boolean_literal: 'FALSE'
+            end_bracket: )
+      - comma: ','
+      - column_definition:
+        - naked_identifier: SearchTitle
+        - data_type:
+            data_type_identifier: TOKENLIST
+        - keyword: AS
+        - bracketed:
+            start_bracket: (
+            expression:
+              function:
+                function_name:
+                  function_name_identifier: TOKENIZE_FULLTEXT
+                function_contents:
+                  bracketed:
+                    start_bracket: (
+                    expression:
+                      column_reference:
+                        naked_identifier: Title
+                    end_bracket: )
+            end_bracket: )
+        - keyword: HIDDEN
+      - comma: ','
+      - column_definition:
+        - naked_identifier: SearchBody
+        - data_type:
+            data_type_identifier: TOKENLIST
+        - keyword: AS
+        - bracketed:
+            start_bracket: (
+            expression:
+              function:
+                function_name:
+                  function_name_identifier: TOKENIZE_FULLTEXT
+                function_contents:
+                  bracketed:
+                    start_bracket: (
+                    expression:
+                      column_reference:
+                        naked_identifier: Body
+                    comma: ','
+                    named_argument:
+                      naked_identifier: language_tag
+                      right_arrow: =>
+                      expression:
+                        quoted_literal: "'en-us'"
+                    end_bracket: )
+            end_bracket: )
+        - keyword: HIDDEN
+      - comma: ','
+      - column_definition:
+        - naked_identifier: ExactTitle
+        - data_type:
+            data_type_identifier: TOKENLIST
+        - keyword: AS
+        - bracketed:
+            start_bracket: (
+            expression:
+              function:
+                function_name:
+                  function_name_identifier: TOKENIZE_EXACT
+                function_contents:
+                  bracketed:
+                    start_bracket: (
+                    expression:
+                      column_reference:
+                        naked_identifier: Title
+                    end_bracket: )
+            end_bracket: )
+        - keyword: HIDDEN
+      - end_bracket: )
+    - keyword: PRIMARY
+    - keyword: KEY
+    - bracketed:
+        start_bracket: (
+        index_column_definition:
+          naked_identifier: PostId
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: BillingRecords
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+          naked_identifier: InvoiceId
+          data_type:
+            data_type_identifier: INT64
+          keyword: DEFAULT
+          bracketed:
+            start_bracket: (
+            expression:
+              function:
+                function_name:
+                  function_name_identifier: GET_NEXT_SEQUENCE_VALUE
+                function_contents:
+                  bracketed:
+                    start_bracket: (
+                    keyword: SEQUENCE
+                    sequence_reference:
+                      naked_identifier: InvoiceNumbers
+                    end_bracket: )
+            end_bracket: )
+      - comma: ','
+      - column_definition:
+          naked_identifier: Reference
+          data_type:
+            data_type_identifier: STRING
+            bracketed_arguments:
+              bracketed:
+                start_bracket: (
+                numeric_literal: '36'
+                end_bracket: )
+          keyword: DEFAULT
+          bracketed:
+            start_bracket: (
+            expression:
+              function:
+                function_name:
+                  function_name_identifier: GENERATE_UUID
+                function_contents:
+                  bracketed:
+                    start_bracket: (
+                    end_bracket: )
+            end_bracket: )
+      - comma: ','
+      - column_definition:
+        - naked_identifier: Paid
+        - data_type:
+            data_type_identifier: BOOL
+        - keyword: NOT
+        - keyword: 'NULL'
+        - keyword: DEFAULT
+        - bracketed:
+            start_bracket: (
+            expression:
+              boolean_literal: 'FALSE'
+            end_bracket: )
+      - comma: ','
+      - column_definition:
+        - naked_identifier: CreatedAt
+        - data_type:
+            data_type_identifier: TIMESTAMP
+        - keyword: NOT
+        - keyword: 'NULL'
+        - options_segment:
+            keyword: OPTIONS
+            bracketed:
+              start_bracket: (
+              parameter: allow_commit_timestamp
+              comparison_operator:
+                raw_comparison_operator: '='
+              boolean_literal: 'TRUE'
+              end_bracket: )
+      - end_bracket: )
+    - keyword: PRIMARY
+    - keyword: KEY
+    - bracketed:
+        start_bracket: (
+        index_column_definition:
+          naked_identifier: InvoiceId
+        end_bracket: )
+- statement_terminator: ;

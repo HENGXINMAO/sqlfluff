@@ -1,0 +1,241 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: d982a6bd5b9b43aea12bfebb998028d8db3d84317f7acb91fb933330c9758af7
+file:
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Orders
+    - keyword: ADD
+    - table_constraint:
+      - keyword: CONSTRAINT
+      - naked_identifier: PriceCheck
+      - keyword: CHECK
+      - bracketed:
+          start_bracket: (
+          expression:
+          - column_reference:
+              naked_identifier: Price
+          - comparison_operator:
+              raw_comparison_operator: '>'
+          - numeric_literal: '0'
+          - binary_operator: AND
+          - column_reference:
+              naked_identifier: Discount
+          - comparison_operator:
+            - raw_comparison_operator: <
+            - raw_comparison_operator: '='
+          - column_reference:
+              naked_identifier: Price
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Orders
+    - keyword: ADD
+    - table_constraint:
+        keyword: CHECK
+        bracketed:
+          start_bracket: (
+          expression:
+            column_reference:
+              naked_identifier: Units
+            comparison_operator:
+            - raw_comparison_operator: '>'
+            - raw_comparison_operator: '='
+            numeric_literal: '1'
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Orders
+    - keyword: ADD
+    - table_constraint:
+      - keyword: CONSTRAINT
+      - naked_identifier: OrdersToCustomers
+      - keyword: FOREIGN
+      - keyword: KEY
+      - bracketed:
+        - start_bracket: (
+        - column_reference:
+            naked_identifier: RegionId
+        - comma: ','
+        - column_reference:
+            naked_identifier: CustomerId
+        - end_bracket: )
+      - keyword: REFERENCES
+      - table_reference:
+          naked_identifier: Customers
+      - bracketed:
+        - start_bracket: (
+        - column_reference:
+            naked_identifier: RegionId
+        - comma: ','
+        - column_reference:
+            naked_identifier: CustomerId
+        - end_bracket: )
+      - keyword: 'ON'
+      - keyword: DELETE
+      - keyword: CASCADE
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Orders
+    - keyword: ADD
+    - table_constraint:
+      - keyword: FOREIGN
+      - keyword: KEY
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: ServiceId
+          end_bracket: )
+      - keyword: REFERENCES
+      - table_reference:
+          naked_identifier: Services
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: ServiceId
+          end_bracket: )
+      - keyword: NOT
+      - keyword: ENFORCED
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Orders
+    - keyword: DROP
+    - keyword: CONSTRAINT
+    - naked_identifier: PriceCheck
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: OrderLines
+    - keyword: SET
+    - keyword: 'ON'
+    - keyword: DELETE
+    - keyword: CASCADE
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: OrderLines
+    - keyword: SET
+    - keyword: 'ON'
+    - keyword: DELETE
+    - keyword: 'NO'
+    - keyword: ACTION
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: OrderLines
+    - keyword: SET
+    - interleave_clause:
+      - keyword: INTERLEAVE
+      - keyword: IN
+      - table_reference:
+          naked_identifier: Orders
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: OrderLines
+    - keyword: SET
+    - interleave_clause:
+      - keyword: INTERLEAVE
+      - keyword: IN
+      - keyword: PARENT
+      - table_reference:
+          naked_identifier: Orders
+      - keyword: 'ON'
+      - keyword: DELETE
+      - keyword: CASCADE
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Orders
+    - keyword: ADD
+    - row_deletion_policy:
+      - keyword: ROW
+      - keyword: DELETION
+      - keyword: POLICY
+      - bracketed:
+          start_bracket: (
+          keyword: OLDER_THAN
+          bracketed:
+          - start_bracket: (
+          - column_reference:
+              naked_identifier: SubmittedAt
+          - comma: ','
+          - keyword: INTERVAL
+          - numeric_literal: '365'
+          - keyword: DAY
+          - end_bracket: )
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Orders
+    - keyword: REPLACE
+    - row_deletion_policy:
+      - keyword: ROW
+      - keyword: DELETION
+      - keyword: POLICY
+      - bracketed:
+          start_bracket: (
+          keyword: OLDER_THAN
+          bracketed:
+          - start_bracket: (
+          - column_reference:
+              naked_identifier: SubmittedAt
+          - comma: ','
+          - keyword: INTERVAL
+          - numeric_literal: '90'
+          - keyword: DAY
+          - end_bracket: )
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Orders
+    - keyword: DROP
+    - keyword: ROW
+    - keyword: DELETION
+    - keyword: POLICY
+- statement_terminator: ;

@@ -1,0 +1,327 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 648e579d5b58e9f691dad3828c9e2f2c3068e777240dd74ad461e0449c301ff3
+file:
+- statement:
+    hint:
+      at_sign: '@'
+      start_curly_bracket: '{'
+      parameter: USE_ADDITIONAL_PARALLELISM
+      comparison_operator:
+        raw_comparison_operator: '='
+      boolean_literal: 'TRUE'
+      end_curly_bracket: '}'
+    select_statement:
+      select_clause:
+      - keyword: SELECT
+      - select_clause_element:
+          column_reference:
+            naked_identifier: SKU
+      - comma: ','
+      - select_clause_element:
+          column_reference:
+            naked_identifier: DisplayName
+      from_clause:
+        keyword: FROM
+        from_expression:
+          from_expression_element:
+            table_expression:
+              table_reference:
+                naked_identifier: Products
+      where_clause:
+        keyword: WHERE
+        expression:
+          column_reference:
+            naked_identifier: TenantId
+          comparison_operator:
+            raw_comparison_operator: '='
+          parameterized_expression:
+            at_sign_literal: '@tenant'
+- statement_terminator: ;
+- statement:
+    select_statement:
+      select_clause:
+      - keyword: SELECT
+      - select_clause_element:
+          column_reference:
+          - naked_identifier: c
+          - dot: .
+          - naked_identifier: CustomerId
+      - comma: ','
+      - select_clause_element:
+          column_reference:
+          - naked_identifier: c
+          - dot: .
+          - naked_identifier: Email
+      from_clause:
+        keyword: FROM
+        from_expression:
+          from_expression_element:
+            table_expression:
+              table_reference:
+                naked_identifier: Customers
+              hint:
+                at_sign: '@'
+                start_curly_bracket: '{'
+                parameter: FORCE_INDEX
+                comparison_operator:
+                  raw_comparison_operator: '='
+                naked_identifier: CustomerEmail
+                end_curly_bracket: '}'
+            alias_expression:
+              alias_operator:
+                keyword: AS
+              naked_identifier: c
+      where_clause:
+        keyword: WHERE
+        expression:
+          column_reference:
+          - naked_identifier: c
+          - dot: .
+          - naked_identifier: Email
+          comparison_operator:
+            raw_comparison_operator: '='
+          parameterized_expression:
+            at_sign_literal: '@email'
+- statement_terminator: ;
+- statement:
+    hint:
+    - at_sign: '@'
+    - start_curly_bracket: '{'
+    - parameter: OPTIMIZER_VERSION
+    - comparison_operator:
+        raw_comparison_operator: '='
+    - numeric_literal: '6'
+    - comma: ','
+    - parameter: OPTIMIZER_STATISTICS_PACKAGE
+    - comparison_operator:
+        raw_comparison_operator: '='
+    - quoted_literal: "'latest'"
+    - end_curly_bracket: '}'
+    select_statement:
+      select_clause:
+      - keyword: SELECT
+      - select_clause_element:
+          column_reference:
+          - naked_identifier: c
+          - dot: .
+          - naked_identifier: CustomerId
+      - comma: ','
+      - select_clause_element:
+          function:
+            function_name:
+              function_name_identifier: SUM
+            function_contents:
+              bracketed:
+                start_bracket: (
+                expression:
+                  column_reference:
+                  - naked_identifier: i
+                  - dot: .
+                  - naked_identifier: Amount
+                end_bracket: )
+          alias_expression:
+            alias_operator:
+              keyword: AS
+            naked_identifier: Total
+      from_clause:
+        keyword: FROM
+        from_expression:
+          from_expression_element:
+            table_expression:
+              table_reference:
+                naked_identifier: Customers
+              hint:
+                at_sign: '@'
+                start_curly_bracket: '{'
+                parameter: FORCE_INDEX
+                comparison_operator:
+                  raw_comparison_operator: '='
+                naked_identifier: _BASE_TABLE
+                end_curly_bracket: '}'
+            alias_expression:
+              naked_identifier: c
+          join_clause:
+            keyword: JOIN
+            from_expression_element:
+              table_expression:
+                table_reference:
+                  naked_identifier: Invoices
+                hint:
+                  at_sign: '@'
+                  start_curly_bracket: '{'
+                  parameter: FORCE_INDEX
+                  comparison_operator:
+                    raw_comparison_operator: '='
+                  naked_identifier: ByCustomer
+                  end_curly_bracket: '}'
+              alias_expression:
+                naked_identifier: i
+            join_on_condition:
+              keyword: 'ON'
+              expression:
+              - column_reference:
+                - naked_identifier: i
+                - dot: .
+                - naked_identifier: CustomerId
+              - comparison_operator:
+                  raw_comparison_operator: '='
+              - column_reference:
+                - naked_identifier: c
+                - dot: .
+                - naked_identifier: CustomerId
+      where_clause:
+        keyword: WHERE
+        expression:
+          column_reference:
+          - naked_identifier: i
+          - dot: .
+          - naked_identifier: Amount
+          comparison_operator:
+            raw_comparison_operator: '>'
+          parameterized_expression:
+            at_sign_literal: '@floor'
+      groupby_clause:
+      - keyword: GROUP
+      - keyword: BY
+      - column_reference:
+        - naked_identifier: c
+        - dot: .
+        - naked_identifier: CustomerId
+- statement_terminator: ;
+- statement:
+    select_statement:
+      select_clause:
+        keyword: SELECT
+        select_clause_element:
+          wildcard_expression:
+            wildcard_identifier:
+              star: '*'
+      from_clause:
+        keyword: FROM
+        from_expression:
+          from_expression_element:
+            table_expression:
+              table_reference:
+              - naked_identifier: catalog
+              - dot: .
+              - naked_identifier: Products
+              hint:
+              - at_sign: '@'
+              - start_curly_bracket: '{'
+              - parameter: FORCE_INDEX
+              - comparison_operator:
+                  raw_comparison_operator: '='
+              - naked_identifier: ByTag
+              - comma: ','
+              - parameter: SEEKABLE_KEY_SIZE
+              - comparison_operator:
+                  raw_comparison_operator: '='
+              - numeric_literal: '1'
+              - end_curly_bracket: '}'
+      where_clause:
+        keyword: WHERE
+        expression:
+          column_reference:
+            naked_identifier: Tag
+          comparison_operator:
+            raw_comparison_operator: '='
+          parameterized_expression:
+            at_sign_literal: '@tag'
+- statement_terminator: ;
+- statement:
+    hint:
+      at_sign: '@'
+      start_curly_bracket: '{'
+      parameter: LOCK_SCANNED_RANGES
+      comparison_operator:
+        raw_comparison_operator: '='
+      naked_identifier: exclusive
+      end_curly_bracket: '}'
+    update_statement:
+      keyword: UPDATE
+      table_reference:
+        naked_identifier: Inventory
+      set_clause_list:
+        keyword: SET
+        set_clause:
+          column_reference:
+            naked_identifier: Quantity
+          comparison_operator:
+            raw_comparison_operator: '='
+          expression:
+            column_reference:
+              naked_identifier: Quantity
+            binary_operator: '-'
+            numeric_literal: '1'
+      where_clause:
+        keyword: WHERE
+        expression:
+          column_reference:
+            naked_identifier: ItemId
+          comparison_operator:
+            raw_comparison_operator: '='
+          parameterized_expression:
+            at_sign_literal: '@id'
+- statement_terminator: ;
+- statement:
+    hint:
+      at_sign: '@'
+      start_curly_bracket: '{'
+      parameter: LOCK_SCANNED_RANGES
+      comparison_operator:
+        raw_comparison_operator: '='
+      naked_identifier: exclusive
+      end_curly_bracket: '}'
+    delete_statement:
+    - keyword: DELETE
+    - keyword: FROM
+    - table_reference:
+        naked_identifier: Reservations
+    - where_clause:
+        keyword: WHERE
+        expression:
+          column_reference:
+            naked_identifier: UserId
+          comparison_operator:
+            raw_comparison_operator: '='
+          parameterized_expression:
+            at_sign_literal: '@user_id'
+- statement_terminator: ;
+- statement:
+    select_statement:
+      select_clause:
+        keyword: SELECT
+        select_clause_element:
+          column_reference:
+            naked_identifier: ItemId
+      from_clause:
+        keyword: FROM
+        from_expression:
+          from_expression_element:
+            table_expression:
+              table_reference:
+                naked_identifier: Products
+              hint:
+                at_sign: '@'
+                start_curly_bracket: '{'
+                parameter: FORCE_INDEX
+                comparison_operator:
+                  raw_comparison_operator: '='
+                quoted_identifier: '`ByPrice`'
+                end_curly_bracket: '}'
+      where_clause:
+        keyword: WHERE
+        expression:
+        - column_reference:
+            naked_identifier: Price
+        - keyword: BETWEEN
+        - parameterized_expression:
+            at_sign_literal: '@low'
+        - keyword: AND
+        - parameterized_expression:
+            at_sign_literal: '@high'
+- statement_terminator: ;

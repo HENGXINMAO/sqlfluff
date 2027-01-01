@@ -1,0 +1,268 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 2c657c7d503116e603a0fe1afafd87df601e52be9b2a13f9eb54570f6ffdef91
+file:
+- statement:
+    create_index_statement:
+    - keyword: CREATE
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ByEmail
+    - keyword: 'ON'
+    - table_reference:
+        naked_identifier: Customers
+    - bracketed:
+        start_bracket: (
+        index_column_definition:
+          naked_identifier: Email
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_index_statement:
+    - keyword: CREATE
+    - keyword: UNIQUE
+    - keyword: INDEX
+    - keyword: IF
+    - keyword: NOT
+    - keyword: EXISTS
+    - index_reference:
+        naked_identifier: ByExternalId
+    - keyword: 'ON'
+    - table_reference:
+        naked_identifier: Customers
+    - bracketed:
+      - start_bracket: (
+      - index_column_definition:
+          naked_identifier: TenantId
+      - comma: ','
+      - index_column_definition:
+          naked_identifier: ExternalId
+          keyword: DESC
+      - end_bracket: )
+    - keyword: STORING
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: DisplayName
+      - comma: ','
+      - column_reference:
+          naked_identifier: JoinedAt
+      - end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_index_statement:
+    - keyword: CREATE
+    - keyword: NULL_FILTERED
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ProductByCode
+    - keyword: 'ON'
+    - table_reference:
+      - naked_identifier: catalog
+      - dot: .
+      - naked_identifier: Products
+    - bracketed:
+        start_bracket: (
+        index_column_definition:
+          naked_identifier: ProductCode
+          keyword: ASC
+        end_bracket: )
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: locality_group
+          comparison_operator:
+            raw_comparison_operator: '='
+          quoted_literal: "'hot_data'"
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_index_statement:
+    - keyword: CREATE
+    - keyword: UNIQUE
+    - keyword: NULL_FILTERED
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ByWarehouseSku
+    - keyword: 'ON'
+    - table_reference:
+        naked_identifier: Inventory
+    - bracketed:
+      - start_bracket: (
+      - index_column_definition:
+          naked_identifier: WarehouseId
+          keyword: ASC
+      - comma: ','
+      - index_column_definition:
+          naked_identifier: Sku
+          keyword: DESC
+      - end_bracket: )
+    - keyword: STORING
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: Quantity
+      - comma: ','
+      - column_reference:
+          naked_identifier: LastUpdated
+      - end_bracket: )
+    - comma: ','
+    - interleave_clause:
+      - keyword: INTERLEAVE
+      - keyword: IN
+      - table_reference:
+          naked_identifier: Warehouses
+- statement_terminator: ;
+- statement:
+    create_index_statement:
+    - keyword: CREATE
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ActiveAccounts
+    - keyword: 'ON'
+    - table_reference:
+        naked_identifier: Accounts
+    - bracketed:
+      - start_bracket: (
+      - index_column_definition:
+          naked_identifier: Region
+      - comma: ','
+      - index_column_definition:
+          naked_identifier: ClosedAt
+      - end_bracket: )
+    - keyword: STORING
+    - bracketed:
+        start_bracket: (
+        column_reference:
+          naked_identifier: Notes
+        end_bracket: )
+    - where_clause:
+      - keyword: WHERE
+      - column_reference:
+          naked_identifier: ClosedAt
+      - keyword: IS
+      - keyword: NOT
+      - keyword: 'NULL'
+      - keyword: AND
+      - column_reference:
+          naked_identifier: Region
+      - keyword: IS
+      - keyword: NOT
+      - keyword: 'NULL'
+- statement_terminator: ;
+- statement:
+    create_index_statement:
+    - keyword: CREATE
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: OrderByDate
+    - keyword: 'ON'
+    - table_reference:
+        naked_identifier: OrderLines
+    - bracketed:
+      - start_bracket: (
+      - index_column_definition:
+          naked_identifier: OrderId
+      - comma: ','
+      - index_column_definition:
+          naked_identifier: ChangedAt
+          keyword: DESC
+      - end_bracket: )
+    - where_clause:
+      - keyword: WHERE
+      - column_reference:
+          naked_identifier: ChangedAt
+      - keyword: IS
+      - keyword: NOT
+      - keyword: 'NULL'
+    - comma: ','
+    - interleave_clause:
+      - keyword: INTERLEAVE
+      - keyword: IN
+      - table_reference:
+          naked_identifier: Orders
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: locality_group
+          comparison_operator:
+            raw_comparison_operator: '='
+          quoted_literal: "'cold_data'"
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_index_statement:
+    - keyword: CREATE
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ByNormalizedEmail
+    - keyword: 'ON'
+    - table_reference:
+        naked_identifier: Customers
+    - bracketed:
+      - start_bracket: (
+      - index_column_definition:
+          bracketed:
+            start_bracket: (
+            expression:
+              function:
+                function_name:
+                  function_name_identifier: LOWER
+                function_contents:
+                  bracketed:
+                    start_bracket: (
+                    expression:
+                      column_reference:
+                        naked_identifier: Email
+                    end_bracket: )
+            end_bracket: )
+      - comma: ','
+      - index_column_definition:
+          naked_identifier: CustomerId
+          keyword: DESC
+      - end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_index_statement:
+    - keyword: CREATE
+    - keyword: UNIQUE
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ByTagPrefix
+    - keyword: 'ON'
+    - table_reference:
+        naked_identifier: Assets
+    - bracketed:
+      - start_bracket: (
+      - index_column_definition:
+          naked_identifier: TenantId
+      - comma: ','
+      - index_column_definition:
+          bracketed:
+            start_bracket: (
+            expression:
+              function:
+                function_name:
+                  function_name_identifier: SUBSTR
+                function_contents:
+                  bracketed:
+                  - start_bracket: (
+                  - expression:
+                      column_reference:
+                        naked_identifier: Tag
+                  - comma: ','
+                  - expression:
+                      numeric_literal: '1'
+                  - comma: ','
+                  - expression:
+                      numeric_literal: '12'
+                  - end_bracket: )
+            end_bracket: )
+          keyword: ASC
+      - end_bracket: )
+- statement_terminator: ;

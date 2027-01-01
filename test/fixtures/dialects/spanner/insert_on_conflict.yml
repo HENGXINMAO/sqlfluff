@@ -1,0 +1,418 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 5558407f82e8d7115b1e6b2c26a7efadee59dbe9f52ae5c60b8f766452aa5f3c
+file:
+- statement:
+    insert_statement:
+    - keyword: INSERT
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: Counters
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: CounterId
+      - comma: ','
+      - column_reference:
+          naked_identifier: Total
+      - end_bracket: )
+    - values_clause:
+        keyword: VALUES
+        bracketed:
+          start_bracket: (
+          parameterized_expression:
+            at_sign_literal: '@id'
+          comma: ','
+          numeric_literal: '1'
+          end_bracket: )
+    - on_conflict_clause:
+      - keyword: 'ON'
+      - keyword: CONFLICT
+      - keyword: DO
+      - keyword: NOTHING
+- statement_terminator: ;
+- statement:
+    insert_statement:
+    - keyword: INSERT
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: Counters
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: CounterId
+      - comma: ','
+      - column_reference:
+          naked_identifier: Total
+      - end_bracket: )
+    - values_clause:
+        keyword: VALUES
+        bracketed:
+          start_bracket: (
+          parameterized_expression:
+            at_sign_literal: '@id'
+          comma: ','
+          numeric_literal: '1'
+          end_bracket: )
+    - on_conflict_clause:
+      - keyword: 'ON'
+      - keyword: CONFLICT
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: CounterId
+          end_bracket: )
+      - keyword: DO
+      - keyword: UPDATE
+      - set_clause_list:
+          keyword: SET
+          set_clause:
+            column_reference:
+              naked_identifier: Total
+            comparison_operator:
+              raw_comparison_operator: '='
+            expression:
+              column_reference:
+              - naked_identifier: Counters
+              - dot: .
+              - naked_identifier: Total
+              binary_operator: +
+              numeric_literal: '1'
+    - returning_clause:
+      - keyword: THEN
+      - keyword: RETURN
+      - keyword: WITH
+      - keyword: ACTION
+      - alias_expression:
+          alias_operator:
+            keyword: AS
+          naked_identifier: Operation
+      - select_clause_element:
+          column_reference:
+            naked_identifier: CounterId
+      - comma: ','
+      - select_clause_element:
+          column_reference:
+            naked_identifier: Total
+- statement_terminator: ;
+- statement:
+    insert_statement:
+    - keyword: INSERT
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: Stock
+    - alias_expression:
+        alias_operator:
+          keyword: AS
+        naked_identifier: Target
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: LocationId
+      - comma: ','
+      - column_reference:
+          naked_identifier: Sku
+      - comma: ','
+      - column_reference:
+          naked_identifier: Price
+      - comma: ','
+      - column_reference:
+          naked_identifier: Notes
+      - end_bracket: )
+    - values_clause:
+      - keyword: VALUES
+      - bracketed:
+        - start_bracket: (
+        - numeric_literal: '10'
+        - comma: ','
+        - quoted_literal: "'bicycle'"
+        - comma: ','
+        - numeric_literal: '80'
+        - comma: ','
+        - quoted_literal: "'new'"
+        - end_bracket: )
+      - comma: ','
+      - bracketed:
+        - start_bracket: (
+        - numeric_literal: '10'
+        - comma: ','
+        - quoted_literal: "'helmet'"
+        - comma: ','
+        - numeric_literal: '45'
+        - comma: ','
+        - quoted_literal: "'new'"
+        - end_bracket: )
+    - on_conflict_clause:
+      - keyword: 'ON'
+      - keyword: CONFLICT
+      - bracketed:
+        - start_bracket: (
+        - column_reference:
+            naked_identifier: LocationId
+        - comma: ','
+        - column_reference:
+            naked_identifier: Sku
+        - end_bracket: )
+      - keyword: DO
+      - keyword: UPDATE
+      - set_clause_list:
+        - keyword: SET
+        - set_clause:
+          - column_reference:
+              naked_identifier: Price
+          - comparison_operator:
+              raw_comparison_operator: '='
+          - column_reference:
+            - naked_identifier: EXCLUDED
+            - dot: .
+            - naked_identifier: Price
+        - comma: ','
+        - set_clause:
+            column_reference:
+              naked_identifier: Notes
+            comparison_operator:
+              raw_comparison_operator: '='
+            keyword: DEFAULT
+      - where_clause:
+          keyword: WHERE
+          expression:
+          - column_reference:
+            - naked_identifier: Target
+            - dot: .
+            - naked_identifier: Price
+          - comparison_operator:
+            - raw_comparison_operator: <
+            - raw_comparison_operator: '>'
+          - column_reference:
+            - naked_identifier: EXCLUDED
+            - dot: .
+            - naked_identifier: Price
+    - returning_clause:
+      - keyword: THEN
+      - keyword: RETURN
+      - keyword: WITH
+      - keyword: ACTION
+      - select_clause_element:
+          column_reference:
+            naked_identifier: LocationId
+      - comma: ','
+      - select_clause_element:
+          column_reference:
+            naked_identifier: Sku
+      - comma: ','
+      - select_clause_element:
+          column_reference:
+            naked_identifier: Price
+- statement_terminator: ;
+- statement:
+    insert_statement:
+    - keyword: INSERT
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: Customers
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: CustomerId
+      - comma: ','
+      - column_reference:
+          naked_identifier: Email
+      - comma: ','
+      - column_reference:
+          naked_identifier: LastSeen
+      - end_bracket: )
+    - values_clause:
+        keyword: VALUES
+        bracketed:
+        - start_bracket: (
+        - numeric_literal: '25'
+        - comma: ','
+        - parameterized_expression:
+            at_sign_literal: '@email'
+        - comma: ','
+        - expression:
+            function:
+              function_name:
+                function_name_identifier: CURRENT_TIMESTAMP
+              function_contents:
+                bracketed:
+                  start_bracket: (
+                  end_bracket: )
+        - end_bracket: )
+    - on_conflict_clause:
+      - keyword: 'ON'
+      - keyword: CONFLICT
+      - keyword: 'ON'
+      - keyword: UNIQUE
+      - keyword: CONSTRAINT
+      - index_reference:
+          naked_identifier: UniqueCustomerEmail
+      - keyword: DO
+      - keyword: UPDATE
+      - set_clause_list:
+          keyword: SET
+          set_clause:
+          - column_reference:
+              naked_identifier: LastSeen
+          - comparison_operator:
+              raw_comparison_operator: '='
+          - column_reference:
+            - naked_identifier: EXCLUDED
+            - dot: .
+            - naked_identifier: LastSeen
+    - keyword: ASSERT_ROWS_MODIFIED
+    - numeric_literal: '1'
+    - returning_clause:
+      - keyword: THEN
+      - keyword: RETURN
+      - select_clause_element:
+          column_reference:
+            naked_identifier: CustomerId
+      - comma: ','
+      - select_clause_element:
+          column_reference:
+            naked_identifier: Email
+- statement_terminator: ;
+- statement:
+    insert_statement:
+    - keyword: INSERT
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: ActiveItems
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: ItemId
+      - comma: ','
+      - column_reference:
+          naked_identifier: Title
+      - end_bracket: )
+    - bracketed:
+        start_bracket: (
+        select_statement:
+          select_clause:
+          - keyword: SELECT
+          - select_clause_element:
+              column_reference:
+                naked_identifier: ItemId
+          - comma: ','
+          - select_clause_element:
+              column_reference:
+                naked_identifier: Title
+          from_clause:
+            keyword: FROM
+            from_expression:
+              from_expression_element:
+                table_expression:
+                  table_reference:
+                    naked_identifier: NewItems
+          where_clause:
+            keyword: WHERE
+            expression:
+              column_reference:
+                naked_identifier: Enabled
+        end_bracket: )
+    - on_conflict_clause:
+      - keyword: 'ON'
+      - keyword: CONFLICT
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: ItemId
+          end_bracket: )
+      - keyword: DO
+      - keyword: NOTHING
+    - returning_clause:
+      - keyword: THEN
+      - keyword: RETURN
+      - select_clause_element:
+          column_reference:
+            naked_identifier: ItemId
+- statement_terminator: ;
+- statement:
+    insert_statement:
+    - keyword: INSERT
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: Totals
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: AccountId
+      - comma: ','
+      - column_reference:
+          naked_identifier: Amount
+      - end_bracket: )
+    - values_clause:
+        keyword: VALUES
+        bracketed:
+        - start_bracket: (
+        - parameterized_expression:
+            at_sign_literal: '@account_id'
+        - comma: ','
+        - parameterized_expression:
+            at_sign_literal: '@amount'
+        - end_bracket: )
+    - on_conflict_clause:
+      - keyword: 'ON'
+      - keyword: CONFLICT
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: AccountId
+          end_bracket: )
+      - keyword: DO
+      - keyword: UPDATE
+      - set_clause_list:
+          keyword: SET
+          set_clause:
+            column_reference:
+              naked_identifier: Amount
+            comparison_operator:
+              raw_comparison_operator: '='
+            expression:
+              case_expression:
+              - keyword: CASE
+              - when_clause:
+                - keyword: WHEN
+                - expression:
+                  - column_reference:
+                    - naked_identifier: EXCLUDED
+                    - dot: .
+                    - naked_identifier: Amount
+                  - comparison_operator:
+                      raw_comparison_operator: '>'
+                  - column_reference:
+                    - naked_identifier: Totals
+                    - dot: .
+                    - naked_identifier: Amount
+                - keyword: THEN
+                - expression:
+                    column_reference:
+                    - naked_identifier: EXCLUDED
+                    - dot: .
+                    - naked_identifier: Amount
+              - else_clause:
+                  keyword: ELSE
+                  expression:
+                    column_reference:
+                    - naked_identifier: Totals
+                    - dot: .
+                    - naked_identifier: Amount
+              - keyword: END
+    - returning_clause:
+      - keyword: THEN
+      - keyword: RETURN
+      - keyword: WITH
+      - keyword: ACTION
+      - alias_expression:
+          alias_operator:
+            keyword: AS
+          naked_identifier: ChangeKind
+      - select_clause_element:
+          column_reference:
+            naked_identifier: Amount
+- statement_terminator: ;

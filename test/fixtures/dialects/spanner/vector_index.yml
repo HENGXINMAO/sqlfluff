@@ -1,0 +1,200 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: e9544df67bb5a301dc77b197a1e8c5f29feb2a3d2b4be6455bbef1ff06a9a396
+file:
+- statement:
+    create_vector_index_statement:
+    - keyword: CREATE
+    - keyword: VECTOR
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ProductEmbeddings
+    - keyword: 'ON'
+    - table_reference:
+        naked_identifier: Products
+    - bracketed:
+        start_bracket: (
+        column_reference:
+          naked_identifier: Embedding
+        end_bracket: )
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: distance_type
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'COSINE'"
+        - comma: ','
+        - parameter: num_leaves
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - numeric_literal: '500'
+        - end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_vector_index_statement:
+    - keyword: CREATE
+    - keyword: VECTOR
+    - keyword: INDEX
+    - keyword: IF
+    - keyword: NOT
+    - keyword: EXISTS
+    - index_reference:
+        naked_identifier: MessageNeighbors
+    - keyword: 'ON'
+    - table_reference:
+        naked_identifier: Messages
+    - bracketed:
+        start_bracket: (
+        column_reference:
+          naked_identifier: VectorData
+        end_bracket: )
+    - keyword: STORING
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: ChannelId
+      - comma: ','
+      - column_reference:
+          naked_identifier: CreatedAt
+      - end_bracket: )
+    - where_clause:
+      - keyword: WHERE
+      - column_reference:
+          naked_identifier: VectorData
+      - keyword: IS
+      - keyword: NOT
+      - keyword: 'NULL'
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: distance_type
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'EUCLIDEAN'"
+        - comma: ','
+        - parameter: tree_depth
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - numeric_literal: '2'
+        - comma: ','
+        - parameter: num_leaves
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - numeric_literal: '1000'
+        - end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_vector_index_statement:
+    - keyword: CREATE
+    - keyword: VECTOR
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ByCategoryEmbedding
+    - keyword: 'ON'
+    - table_reference:
+        naked_identifier: Catalog
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: Features
+      - comma: ','
+      - column_reference:
+          naked_identifier: CategoryId
+      - end_bracket: )
+    - where_clause:
+      - keyword: WHERE
+      - column_reference:
+          naked_identifier: Features
+      - keyword: IS
+      - keyword: NOT
+      - keyword: 'NULL'
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: distance_type
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'DOT_PRODUCT'"
+        - comma: ','
+        - parameter: num_leaves
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - numeric_literal: '100'
+        - end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_vector_index_statement:
+    - keyword: ALTER
+    - keyword: VECTOR
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: MessageNeighbors
+    - keyword: ADD
+    - keyword: STORED
+    - keyword: COLUMN
+    - column_reference:
+        naked_identifier: AuthorId
+- statement_terminator: ;
+- statement:
+    alter_vector_index_statement:
+    - keyword: ALTER
+    - keyword: VECTOR
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: MessageNeighbors
+    - keyword: DROP
+    - keyword: STORED
+    - keyword: COLUMN
+    - column_reference:
+        naked_identifier: ChannelId
+- statement_terminator: ;
+- statement:
+    alter_vector_index_statement:
+    - keyword: ALTER
+    - keyword: VECTOR
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: MessageNeighbors
+    - keyword: SET
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: disable_search
+          comparison_operator:
+            raw_comparison_operator: '='
+          boolean_literal: 'true'
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_vector_index_statement:
+    - keyword: ALTER
+    - keyword: VECTOR
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: MessageNeighbors
+    - keyword: REBUILD
+- statement_terminator: ;
+- statement:
+    drop_vector_index_statement:
+    - keyword: DROP
+    - keyword: VECTOR
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: MessageNeighbors
+- statement_terminator: ;
+- statement:
+    drop_vector_index_statement:
+    - keyword: DROP
+    - keyword: VECTOR
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: ProductEmbeddings
+- statement_terminator: ;

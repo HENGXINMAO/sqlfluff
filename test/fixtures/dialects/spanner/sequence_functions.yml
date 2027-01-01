@@ -1,0 +1,125 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 1f9b83f197cca1d4642ca9d85ab39755c44fa0fe22c7fd0ec9b58268cdf6990e
+file:
+- statement:
+    select_statement:
+      select_clause:
+      - keyword: SELECT
+      - select_clause_element:
+          function:
+            function_name:
+              function_name_identifier: GET_NEXT_SEQUENCE_VALUE
+            function_contents:
+              bracketed:
+                start_bracket: (
+                keyword: SEQUENCE
+                sequence_reference:
+                  naked_identifier: InvoiceNumbers
+                end_bracket: )
+          alias_expression:
+            alias_operator:
+              keyword: AS
+            naked_identifier: InvoiceId
+      - comma: ','
+      - select_clause_element:
+          function:
+            function_name:
+              function_name_identifier: GET_INTERNAL_SEQUENCE_STATE
+            function_contents:
+              bracketed:
+                start_bracket: (
+                keyword: SEQUENCE
+                sequence_reference:
+                - naked_identifier: accounting
+                - dot: .
+                - naked_identifier: ReceiptNumbers
+                end_bracket: )
+          alias_expression:
+            alias_operator:
+              keyword: AS
+            naked_identifier: ReceiptState
+- statement_terminator: ;
+- statement:
+    insert_statement:
+    - keyword: INSERT
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: Tickets
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: TicketId
+      - comma: ','
+      - column_reference:
+          naked_identifier: Title
+      - end_bracket: )
+    - values_clause:
+        keyword: VALUES
+        bracketed:
+          start_bracket: (
+          expression:
+            function:
+              function_name:
+                function_name_identifier: GET_NEXT_SEQUENCE_VALUE
+              function_contents:
+                bracketed:
+                  start_bracket: (
+                  keyword: SEQUENCE
+                  sequence_reference:
+                    naked_identifier: TicketNumbers
+                  end_bracket: )
+          comma: ','
+          parameterized_expression:
+            at_sign_literal: '@title'
+          end_bracket: )
+    - returning_clause:
+      - keyword: THEN
+      - keyword: RETURN
+      - select_clause_element:
+          column_reference:
+            naked_identifier: TicketId
+- statement_terminator: ;
+- statement:
+    select_statement:
+      select_clause:
+      - keyword: SELECT
+      - select_clause_element:
+          column_reference:
+            naked_identifier: sequence
+      - comma: ','
+      - select_clause_element:
+          function:
+            function_name:
+              function_name_identifier: COALESCE
+            function_contents:
+              bracketed:
+              - start_bracket: (
+              - expression:
+                  column_reference:
+                    naked_identifier: sequence
+              - comma: ','
+              - expression:
+                  parameterized_expression:
+                    at_sign_literal: '@fallback'
+              - end_bracket: )
+          alias_expression:
+            alias_operator:
+              keyword: AS
+            naked_identifier: Position
+      from_clause:
+        keyword: FROM
+        from_expression:
+          from_expression_element:
+            table_expression:
+              table_reference:
+                naked_identifier: Events
+      orderby_clause:
+      - keyword: ORDER
+      - keyword: BY
+      - column_reference:
+          naked_identifier: sequence
+- statement_terminator: ;

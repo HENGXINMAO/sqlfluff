@@ -1,0 +1,624 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 8dcc3d7ea782e732e5174e241adaaf05cbdb14d22fe08d088d798111e0629871
+file:
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: my_table
+    - bracketed:
+        start_bracket: (
+        column_definition:
+        - naked_identifier: id
+        - data_type:
+            data_type_identifier: STRING
+            bracketed:
+              start_bracket: (
+              keyword: MAX
+              end_bracket: )
+        - keyword: NOT
+        - keyword: 'NULL'
+        end_bracket: )
+    - keyword: PRIMARY
+    - keyword: KEY
+    - bracketed:
+        start_bracket: (
+        index_column_definition:
+          naked_identifier: id
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: TABLE
+    - keyword: IF
+    - keyword: NOT
+    - keyword: EXISTS
+    - table_reference:
+      - naked_identifier: accounts
+      - dot: .
+      - naked_identifier: Customers
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+        - naked_identifier: CustomerId
+        - data_type:
+            data_type_identifier: UUID
+        - keyword: NOT
+        - keyword: 'NULL'
+        - keyword: DEFAULT
+        - bracketed:
+            start_bracket: (
+            expression:
+              function:
+                function_name:
+                  function_name_identifier: NEW_UUID
+                function_contents:
+                  bracketed:
+                    start_bracket: (
+                    end_bracket: )
+            end_bracket: )
+      - comma: ','
+      - column_definition:
+        - naked_identifier: RegionCode
+        - data_type:
+            data_type_identifier: STRING
+            bracketed_arguments:
+              bracketed:
+                start_bracket: (
+                numeric_literal: '12'
+                end_bracket: )
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+          naked_identifier: DisplayName
+          data_type:
+            data_type_identifier: STRING
+            bracketed:
+              start_bracket: (
+              keyword: MAX
+              end_bracket: )
+      - comma: ','
+      - column_definition:
+        - naked_identifier: LoginCount
+        - data_type:
+            data_type_identifier: INT64
+        - keyword: NOT
+        - keyword: 'NULL'
+        - keyword: DEFAULT
+        - bracketed:
+            start_bracket: (
+            expression:
+              numeric_literal: '0'
+            end_bracket: )
+      - comma: ','
+      - column_definition:
+          naked_identifier: Avatar
+          data_type:
+            data_type_identifier: BYTES
+            bracketed:
+              start_bracket: (
+              keyword: MAX
+              end_bracket: )
+      - comma: ','
+      - column_definition:
+          naked_identifier: Address
+          data_type:
+            data_type_identifier: JSON
+      - comma: ','
+      - column_definition:
+          naked_identifier: EmailVerified
+          data_type:
+            data_type_identifier: BOOL
+          keyword: DEFAULT
+          bracketed:
+            start_bracket: (
+            expression:
+              boolean_literal: 'FALSE'
+            end_bracket: )
+      - comma: ','
+      - column_definition:
+        - naked_identifier: CreatedAt
+        - data_type:
+            data_type_identifier: TIMESTAMP
+        - keyword: NOT
+        - keyword: 'NULL'
+        - keyword: DEFAULT
+        - bracketed:
+            start_bracket: (
+            expression:
+              function:
+                function_name:
+                  function_name_identifier: CURRENT_TIMESTAMP
+                function_contents:
+                  bracketed:
+                    start_bracket: (
+                    end_bracket: )
+            end_bracket: )
+      - comma: ','
+      - column_definition:
+          naked_identifier: ModifiedAt
+          data_type:
+            data_type_identifier: TIMESTAMP
+          options_segment:
+            keyword: OPTIONS
+            bracketed:
+              start_bracket: (
+              parameter: allow_commit_timestamp
+              comparison_operator:
+                raw_comparison_operator: '='
+              boolean_literal: 'true'
+              end_bracket: )
+      - comma: ','
+      - table_constraint:
+        - keyword: CONSTRAINT
+        - naked_identifier: LoginCountValid
+        - keyword: CHECK
+        - bracketed:
+            start_bracket: (
+            expression:
+              column_reference:
+                naked_identifier: LoginCount
+              comparison_operator:
+              - raw_comparison_operator: '>'
+              - raw_comparison_operator: '='
+              numeric_literal: '0'
+            end_bracket: )
+      - comma: ','
+      - keyword: SYNONYM
+      - bracketed:
+          start_bracket: (
+          naked_identifier: Clients
+          end_bracket: )
+      - end_bracket: )
+    - keyword: PRIMARY
+    - keyword: KEY
+    - bracketed:
+        start_bracket: (
+        index_column_definition:
+          naked_identifier: CustomerId
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Accounts
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+        - naked_identifier: AccountId
+        - data_type:
+            data_type_identifier: INT64
+        - keyword: NOT
+        - keyword: 'NULL'
+        - keyword: PRIMARY
+        - keyword: KEY
+      - comma: ','
+      - column_definition:
+        - naked_identifier: Nickname
+        - data_type:
+            data_type_identifier: STRING
+            bracketed_arguments:
+              bracketed:
+                start_bracket: (
+                numeric_literal: '80'
+                end_bracket: )
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+          naked_identifier: Balance
+          data_type:
+            data_type_identifier: NUMERIC
+      - comma: ','
+      - column_definition:
+          naked_identifier: LastLogin
+          data_type:
+            data_type_identifier: DATE
+      - comma: ','
+      - column_definition:
+          naked_identifier: Metadata
+          data_type:
+            data_type_identifier: BYTES
+            bracketed_arguments:
+              bracketed:
+                start_bracket: (
+                numeric_literal: '2048'
+                end_bracket: )
+      - comma: ','
+      - column_definition:
+        - naked_identifier: Labels
+        - data_type:
+            data_type:
+              keyword: ARRAY
+              start_angle_bracket: <
+              data_type:
+                data_type_identifier: STRING
+                bracketed_arguments:
+                  bracketed:
+                    start_bracket: (
+                    numeric_literal: '60'
+                    end_bracket: )
+              end_angle_bracket: '>'
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+          naked_identifier: Notes
+          data_type:
+            data_type_identifier: STRING
+            bracketed:
+              start_bracket: (
+              keyword: MAX
+              end_bracket: )
+          options_segment:
+            keyword: OPTIONS
+            bracketed:
+              start_bracket: (
+              parameter: locality_group
+              comparison_operator:
+                raw_comparison_operator: '='
+              quoted_literal: "'cold_data'"
+              end_bracket: )
+      - end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Features
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+        - naked_identifier: FeatureId
+        - data_type:
+            data_type_identifier: INT64
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+          naked_identifier: Embedding
+          data_type:
+            data_type:
+              keyword: ARRAY
+              start_angle_bracket: <
+              data_type:
+                data_type_identifier: FLOAT32
+              end_angle_bracket: '>'
+            bracketed:
+              start_bracket: (
+              keyword: vector_length
+              right_arrow: =>
+              numeric_literal: '768'
+              end_bracket: )
+      - comma: ','
+      - column_definition:
+        - naked_identifier: DenseVector
+        - data_type:
+            data_type:
+              keyword: ARRAY
+              start_angle_bracket: <
+              data_type:
+                data_type_identifier: FLOAT64
+              end_angle_bracket: '>'
+            bracketed:
+              start_bracket: (
+              keyword: vector_length
+              right_arrow: =>
+              numeric_literal: '128'
+              end_bracket: )
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+          naked_identifier: Ranking
+          data_type:
+            data_type_identifier: FLOAT32
+      - comma: ','
+      - column_definition:
+          naked_identifier: Score
+          data_type:
+            data_type_identifier: FLOAT64
+      - comma: ','
+      - column_definition:
+          naked_identifier: Flags
+          data_type:
+            data_type:
+              keyword: ARRAY
+              start_angle_bracket: <
+              data_type:
+                data_type_identifier: BOOL
+              end_angle_bracket: '>'
+      - comma: ','
+      - column_definition:
+          naked_identifier: ReferenceIds
+          data_type:
+            data_type:
+              keyword: ARRAY
+              start_angle_bracket: <
+              data_type:
+                data_type_identifier: INT64
+              end_angle_bracket: '>'
+      - comma: ','
+      - column_definition:
+          naked_identifier: Details
+          data_type:
+            object_reference:
+            - naked_identifier: customer
+            - dot: .
+            - naked_identifier: v1
+            - dot: .
+            - naked_identifier: FeatureInfo
+      - comma: ','
+      - column_definition:
+          naked_identifier: Sources
+          data_type:
+            data_type:
+              keyword: ARRAY
+              start_angle_bracket: <
+              data_type:
+                object_reference:
+                - naked_identifier: customer
+                - dot: .
+                - naked_identifier: v1
+                - dot: .
+                - naked_identifier: Source
+              end_angle_bracket: '>'
+      - comma: ','
+      - column_definition:
+          naked_identifier: Payloads
+          data_type:
+            data_type:
+              keyword: ARRAY
+              start_angle_bracket: <
+              data_type:
+                data_type_identifier: BYTES
+                bracketed:
+                  start_bracket: (
+                  keyword: MAX
+                  end_bracket: )
+              end_angle_bracket: '>'
+      - end_bracket: )
+    - keyword: PRIMARY
+    - keyword: KEY
+    - bracketed:
+        start_bracket: (
+        index_column_definition:
+          naked_identifier: FeatureId
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: TABLE
+    - table_reference:
+        quoted_identifier: '`Order`'
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+        - quoted_identifier: '`Key`'
+        - data_type:
+            data_type_identifier: STRING
+            bracketed_arguments:
+              bracketed:
+                start_bracket: (
+                numeric_literal: '32'
+                end_bracket: )
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+          quoted_identifier: '`Select`'
+          data_type:
+            data_type_identifier: STRING
+            bracketed:
+              start_bracket: (
+              keyword: MAX
+              end_bracket: )
+      - comma: ','
+      - column_definition:
+          quoted_identifier: '`From`'
+          data_type:
+            data_type:
+              keyword: ARRAY
+              start_angle_bracket: <
+              data_type:
+                data_type_identifier: STRING
+                bracketed:
+                  start_bracket: (
+                  keyword: MAX
+                  end_bracket: )
+              end_angle_bracket: '>'
+      - end_bracket: )
+    - keyword: PRIMARY
+    - keyword: KEY
+    - bracketed:
+        start_bracket: (
+        index_column_definition:
+          quoted_identifier: '`Key`'
+          keyword: ASC
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: GlobalSettings
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+          naked_identifier: LastRun
+          data_type:
+            data_type_identifier: TIMESTAMP
+      - comma: ','
+      - column_definition:
+        - naked_identifier: Active
+        - data_type:
+            data_type_identifier: BOOL
+        - keyword: NOT
+        - keyword: 'NULL'
+        - keyword: DEFAULT
+        - bracketed:
+            start_bracket: (
+            expression:
+              boolean_literal: 'TRUE'
+            end_bracket: )
+      - end_bracket: )
+    - keyword: PRIMARY
+    - keyword: KEY
+    - bracketed:
+        start_bracket: (
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: KeyOnly
+    - bracketed:
+        start_bracket: (
+        column_definition:
+        - naked_identifier: RecordId
+        - data_type:
+            data_type_identifier: STRING
+            bracketed_arguments:
+              bracketed:
+                start_bracket: (
+                numeric_literal: '64'
+                end_bracket: )
+        - keyword: NOT
+        - keyword: 'NULL'
+        comma: ','
+        end_bracket: )
+    - keyword: PRIMARY
+    - keyword: KEY
+    - bracketed:
+        start_bracket: (
+        index_column_definition:
+          naked_identifier: RecordId
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Venues
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+        - naked_identifier: VenueKey
+        - data_type:
+            data_type_identifier: INT64
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+        - naked_identifier: Location
+        - data_type:
+            data_type_identifier: STRING
+            bracketed:
+              start_bracket: (
+              keyword: MAX
+              end_bracket: )
+        - keyword: NOT
+        - keyword: 'NULL'
+        - keyword: PLACEMENT
+        - keyword: KEY
+      - comma: ','
+      - column_definition:
+          naked_identifier: AreaCode
+          data_type:
+            data_type_identifier: STRING
+            bracketed_arguments:
+              bracketed:
+                start_bracket: (
+                numeric_literal: '8'
+                end_bracket: )
+      - end_bracket: )
+    - keyword: PRIMARY
+    - keyword: KEY
+    - bracketed:
+        start_bracket: (
+        index_column_definition:
+          naked_identifier: VenueKey
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: ArchivedEvents
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+        - naked_identifier: EventId
+        - data_type:
+            data_type_identifier: INT64
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+          naked_identifier: Body
+          data_type:
+            data_type_identifier: BYTES
+            bracketed:
+              start_bracket: (
+              keyword: MAX
+              end_bracket: )
+      - comma: ','
+      - column_definition:
+        - naked_identifier: RecordedAt
+        - data_type:
+            data_type_identifier: TIMESTAMP
+        - keyword: NOT
+        - keyword: 'NULL'
+      - end_bracket: )
+    - keyword: PRIMARY
+    - keyword: KEY
+    - bracketed:
+        start_bracket: (
+        index_column_definition:
+          naked_identifier: EventId
+        end_bracket: )
+    - comma: ','
+    - row_deletion_policy:
+      - keyword: ROW
+      - keyword: DELETION
+      - keyword: POLICY
+      - bracketed:
+          start_bracket: (
+          keyword: OLDER_THAN
+          bracketed:
+          - start_bracket: (
+          - column_reference:
+              naked_identifier: RecordedAt
+          - comma: ','
+          - keyword: INTERVAL
+          - numeric_literal: '180'
+          - keyword: DAY
+          - end_bracket: )
+          end_bracket: )
+    - comma: ','
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: locality_group
+          comparison_operator:
+            raw_comparison_operator: '='
+          quoted_literal: "'archive'"
+          end_bracket: )
+- statement_terminator: ;

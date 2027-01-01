@@ -1,0 +1,276 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 4dde4d27eeb724eae71ca7009db725e43013201e6229bf87d9fecc8130ed0076
+file:
+- statement:
+    create_queue_statement:
+    - keyword: CREATE
+    - keyword: QUEUE
+    - keyword: IF
+    - keyword: NOT
+    - keyword: EXISTS
+    - table_reference:
+        naked_identifier: OrderEvents
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+        - naked_identifier: StoreId
+        - data_type:
+            data_type_identifier: INT64
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+        - naked_identifier: EventId
+        - data_type:
+            data_type_identifier: STRING
+            bracketed_arguments:
+              bracketed:
+                start_bracket: (
+                numeric_literal: '36'
+                end_bracket: )
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+        - naked_identifier: Payload
+        - data_type:
+            data_type_identifier: JSON
+        - keyword: NOT
+        - keyword: 'NULL'
+      - end_bracket: )
+    - keyword: PRIMARY
+    - keyword: KEY
+    - bracketed:
+      - start_bracket: (
+      - index_column_definition:
+          naked_identifier: StoreId
+      - comma: ','
+      - index_column_definition:
+          naked_identifier: EventId
+      - end_bracket: )
+    - comma: ','
+    - interleave_clause:
+      - keyword: INTERLEAVE
+      - keyword: IN
+      - keyword: PARENT
+      - table_reference:
+          naked_identifier: Stores
+      - keyword: 'ON'
+      - keyword: DELETE
+      - keyword: CASCADE
+    - comma: ','
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: receive_mode
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'PULL'"
+        - comma: ','
+        - parameter: disable_delivery
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - boolean_literal: 'TRUE'
+        - end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_queue_statement:
+    - keyword: CREATE
+    - keyword: QUEUE
+    - table_reference:
+        naked_identifier: Notifications
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+        - naked_identifier: CreatedAt
+        - data_type:
+            data_type_identifier: TIMESTAMP
+        - keyword: NOT
+        - keyword: 'NULL'
+        - options_segment:
+            keyword: OPTIONS
+            bracketed:
+              start_bracket: (
+              parameter: allow_commit_timestamp
+              comparison_operator:
+                raw_comparison_operator: '='
+              boolean_literal: 'TRUE'
+              end_bracket: )
+      - comma: ','
+      - column_definition:
+        - naked_identifier: MessageId
+        - data_type:
+            data_type_identifier: INT64
+        - keyword: NOT
+        - keyword: 'NULL'
+      - comma: ','
+      - column_definition:
+        - naked_identifier: Payload
+        - data_type:
+            data_type_identifier: BYTES
+            bracketed:
+              start_bracket: (
+              keyword: MAX
+              end_bracket: )
+        - keyword: NOT
+        - keyword: 'NULL'
+      - end_bracket: )
+    - keyword: PRIMARY
+    - keyword: KEY
+    - bracketed:
+      - start_bracket: (
+      - index_column_definition:
+          naked_identifier: CreatedAt
+          keyword: DESC
+      - comma: ','
+      - index_column_definition:
+          naked_identifier: MessageId
+      - end_bracket: )
+    - comma: ','
+    - row_deletion_policy:
+      - keyword: ROW
+      - keyword: DELETION
+      - keyword: POLICY
+      - bracketed:
+          start_bracket: (
+          keyword: OLDER_THAN
+          bracketed:
+          - start_bracket: (
+          - column_reference:
+              naked_identifier: CreatedAt
+          - comma: ','
+          - keyword: INTERVAL
+          - numeric_literal: '7'
+          - keyword: DAY
+          - end_bracket: )
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_queue_statement:
+    - keyword: ALTER
+    - keyword: QUEUE
+    - table_reference:
+        naked_identifier: OrderEvents
+    - keyword: SET
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: disable_send
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - boolean_literal: 'TRUE'
+        - comma: ','
+        - parameter: disable_delivery
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - boolean_literal: 'FALSE'
+        - end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_queue_statement:
+    - keyword: ALTER
+    - keyword: QUEUE
+    - table_reference:
+        naked_identifier: OrderEvents
+    - keyword: SET
+    - keyword: 'ON'
+    - keyword: DELETE
+    - keyword: 'NO'
+    - keyword: ACTION
+- statement_terminator: ;
+- statement:
+    alter_queue_statement:
+    - keyword: ALTER
+    - keyword: QUEUE
+    - table_reference:
+        naked_identifier: OrderEvents
+    - keyword: SET
+    - interleave_clause:
+      - keyword: INTERLEAVE
+      - keyword: IN
+      - table_reference:
+          naked_identifier: Stores
+- statement_terminator: ;
+- statement:
+    alter_queue_statement:
+    - keyword: ALTER
+    - keyword: QUEUE
+    - table_reference:
+        naked_identifier: Notifications
+    - keyword: ADD
+    - row_deletion_policy:
+      - keyword: ROW
+      - keyword: DELETION
+      - keyword: POLICY
+      - bracketed:
+          start_bracket: (
+          keyword: OLDER_THAN
+          bracketed:
+          - start_bracket: (
+          - column_reference:
+              naked_identifier: CreatedAt
+          - comma: ','
+          - keyword: INTERVAL
+          - numeric_literal: '14'
+          - keyword: DAY
+          - end_bracket: )
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_queue_statement:
+    - keyword: ALTER
+    - keyword: QUEUE
+    - table_reference:
+        naked_identifier: Notifications
+    - keyword: REPLACE
+    - row_deletion_policy:
+      - keyword: ROW
+      - keyword: DELETION
+      - keyword: POLICY
+      - bracketed:
+          start_bracket: (
+          keyword: OLDER_THAN
+          bracketed:
+          - start_bracket: (
+          - column_reference:
+              naked_identifier: CreatedAt
+          - comma: ','
+          - keyword: INTERVAL
+          - numeric_literal: '3'
+          - keyword: DAY
+          - end_bracket: )
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_queue_statement:
+    - keyword: ALTER
+    - keyword: QUEUE
+    - table_reference:
+        naked_identifier: Notifications
+    - keyword: DROP
+    - keyword: ROW
+    - keyword: DELETION
+    - keyword: POLICY
+- statement_terminator: ;
+- statement:
+    drop_queue_statement:
+    - keyword: DROP
+    - keyword: QUEUE
+    - keyword: IF
+    - keyword: EXISTS
+    - table_reference:
+        naked_identifier: OrderEvents
+- statement_terminator: ;
+- statement:
+    drop_queue_statement:
+    - keyword: DROP
+    - keyword: QUEUE
+    - table_reference:
+        naked_identifier: Notifications
+- statement_terminator: ;

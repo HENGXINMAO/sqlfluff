@@ -1,0 +1,171 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 0df5ce51745a5ccc8307939e8634619f17448b6916afffc8a9d1e46d08c9bf5f
+file:
+- statement:
+    create_sequence_statement:
+    - keyword: CREATE
+    - keyword: SEQUENCE
+    - sequence_reference:
+        naked_identifier: InvoiceNumbers
+    - keyword: BIT_REVERSED_POSITIVE
+- statement_terminator: ;
+- statement:
+    create_sequence_statement:
+    - keyword: CREATE
+    - keyword: SEQUENCE
+    - keyword: IF
+    - keyword: NOT
+    - keyword: EXISTS
+    - sequence_reference:
+        naked_identifier: ParcelIds
+    - keyword: BIT_REVERSED_POSITIVE
+    - keyword: START
+    - keyword: COUNTER
+    - keyword: WITH
+    - numeric_literal: '50000'
+    - skip_range:
+      - keyword: SKIP
+      - keyword: RANGE
+      - numeric_literal: '10'
+      - comma: ','
+      - numeric_literal: '100'
+- statement_terminator: ;
+- statement:
+    create_sequence_statement:
+    - keyword: CREATE
+    - keyword: SEQUENCE
+    - sequence_reference:
+      - naked_identifier: Accounting
+      - dot: .
+      - naked_identifier: PaymentIds
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: sequence_kind
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'bit_reversed_positive'"
+        - comma: ','
+        - parameter: skip_range_min
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - numeric_literal: '1'
+        - comma: ','
+        - parameter: skip_range_max
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - numeric_literal: '1024'
+        - comma: ','
+        - parameter: start_with_counter
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - numeric_literal: '1025'
+        - end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_sequence_statement:
+    - keyword: CREATE
+    - keyword: SEQUENCE
+    - sequence_reference:
+        naked_identifier: DefaultSequence
+- statement_terminator: ;
+- statement:
+    alter_sequence_statement:
+    - keyword: ALTER
+    - keyword: SEQUENCE
+    - sequence_reference:
+        naked_identifier: InvoiceNumbers
+    - skip_range:
+      - keyword: SKIP
+      - keyword: RANGE
+      - numeric_literal:
+          sign_indicator: '-'
+          numeric_literal: '10'
+      - comma: ','
+      - numeric_literal: '10'
+- statement_terminator: ;
+- statement:
+    alter_sequence_statement:
+    - keyword: ALTER
+    - keyword: SEQUENCE
+    - sequence_reference:
+        naked_identifier: InvoiceNumbers
+    - keyword: 'NO'
+    - keyword: SKIP
+    - keyword: RANGE
+- statement_terminator: ;
+- statement:
+    alter_sequence_statement:
+    - keyword: ALTER
+    - keyword: SEQUENCE
+    - sequence_reference:
+        naked_identifier: InvoiceNumbers
+    - keyword: RESTART
+    - keyword: COUNTER
+    - keyword: WITH
+    - numeric_literal: '2500'
+- statement_terminator: ;
+- statement:
+    alter_sequence_statement:
+    - keyword: ALTER
+    - keyword: SEQUENCE
+    - sequence_reference:
+        naked_identifier: ParcelIds
+    - skip_range:
+      - keyword: SKIP
+      - keyword: RANGE
+      - numeric_literal: '300'
+      - comma: ','
+      - numeric_literal: '400'
+    - keyword: RESTART
+    - keyword: COUNTER
+    - keyword: WITH
+    - numeric_literal: '800'
+- statement_terminator: ;
+- statement:
+    alter_sequence_statement:
+    - keyword: ALTER
+    - keyword: SEQUENCE
+    - sequence_reference:
+      - naked_identifier: Accounting
+      - dot: .
+      - naked_identifier: PaymentIds
+    - keyword: SET
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: skip_range_min
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - null_literal: 'NULL'
+        - comma: ','
+        - parameter: skip_range_max
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - null_literal: 'NULL'
+        - end_bracket: )
+- statement_terminator: ;
+- statement:
+    drop_sequence_statement:
+    - keyword: DROP
+    - keyword: SEQUENCE
+    - keyword: IF
+    - keyword: EXISTS
+    - sequence_reference:
+        naked_identifier: InvoiceNumbers
+- statement_terminator: ;
+- statement:
+    drop_sequence_statement:
+    - keyword: DROP
+    - keyword: SEQUENCE
+    - sequence_reference:
+      - naked_identifier: Accounting
+      - dot: .
+      - naked_identifier: PaymentIds
+- statement_terminator: ;

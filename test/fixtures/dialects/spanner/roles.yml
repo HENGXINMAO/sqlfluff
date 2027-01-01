@@ -1,0 +1,348 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 0ecd1f474be0a22935b71ed43b6625310b11229ce63cbc09991b21d399ac8052
+file:
+- statement:
+    create_role_statement:
+    - keyword: CREATE
+    - keyword: ROLE
+    - role_reference:
+        naked_identifier: OrderReader
+- statement_terminator: ;
+- statement:
+    create_role_statement:
+    - keyword: CREATE
+    - keyword: ROLE
+    - role_reference:
+        naked_identifier: OrderEditor
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - keyword: SELECT
+      - keyword: 'ON'
+      - keyword: TABLE
+      - table_reference:
+        - naked_identifier: sales
+        - dot: .
+        - naked_identifier: Orders
+      - comma: ','
+      - table_reference:
+        - naked_identifier: sales
+        - dot: .
+        - naked_identifier: OrderLines
+      - keyword: TO
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: OrderReader
+      - comma: ','
+      - role_reference:
+          naked_identifier: OrderEditor
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - keyword: SELECT
+      - bracketed:
+        - start_bracket: (
+        - column_reference:
+            naked_identifier: Name
+        - comma: ','
+        - column_reference:
+            naked_identifier: Region
+        - end_bracket: )
+      - comma: ','
+      - keyword: UPDATE
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: Region
+          end_bracket: )
+      - keyword: 'ON'
+      - keyword: TABLE
+      - table_reference:
+          naked_identifier: Customers
+      - keyword: TO
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: OrderEditor
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - keyword: INSERT
+      - comma: ','
+      - keyword: UPDATE
+      - comma: ','
+      - keyword: DELETE
+      - keyword: 'ON'
+      - keyword: TABLE
+      - table_reference:
+          naked_identifier: Orders
+      - keyword: TO
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: OrderEditor
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - keyword: SELECT
+      - keyword: 'ON'
+      - keyword: CHANGE
+      - keyword: STREAM
+      - object_reference:
+          naked_identifier: OrderHistory
+      - comma: ','
+      - object_reference:
+          naked_identifier: OrderUpdates
+      - keyword: TO
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: StreamReader
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - keyword: SELECT
+      - comma: ','
+      - keyword: UPDATE
+      - keyword: 'ON'
+      - keyword: SEQUENCE
+      - sequence_reference:
+          naked_identifier: OrderIds
+      - keyword: TO
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: OrderEditor
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - keyword: SELECT
+      - keyword: 'ON'
+      - keyword: VIEW
+      - table_reference:
+          naked_identifier: CurrentOrders
+      - keyword: TO
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: OrderReader
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - keyword: EXECUTE
+      - keyword: 'ON'
+      - keyword: TABLE
+      - keyword: FUNCTION
+      - object_reference:
+          naked_identifier: READ_OrderHistory
+      - keyword: TO
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: StreamReader
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: OrderReader
+      - comma: ','
+      - role_reference:
+          naked_identifier: StreamReader
+      - keyword: TO
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: Reporting
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - keyword: USAGE
+      - keyword: 'ON'
+      - keyword: SCHEMA
+      - schema_reference:
+          naked_identifier: sales
+      - comma: ','
+      - schema_reference:
+          naked_identifier: inventory
+      - keyword: TO
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: OrderEditor
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - keyword: USAGE
+      - keyword: 'ON'
+      - keyword: SCHEMA
+      - keyword: DEFAULT
+      - keyword: TO
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: OrderReader
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - keyword: SELECT
+      - keyword: 'ON'
+      - keyword: ALL
+      - keyword: TABLES
+      - keyword: IN
+      - keyword: SCHEMA
+      - schema_reference:
+          naked_identifier: sales
+      - comma: ','
+      - schema_reference:
+          naked_identifier: inventory
+      - keyword: TO
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: OrderReader
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - keyword: SELECT
+      - keyword: 'ON'
+      - keyword: ALL
+      - keyword: VIEWS
+      - keyword: IN
+      - keyword: SCHEMA
+      - schema_reference:
+          naked_identifier: sales
+      - keyword: TO
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: Reporting
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - keyword: SELECT
+      - keyword: 'ON'
+      - keyword: ALL
+      - keyword: CHANGE
+      - keyword: STREAMS
+      - keyword: IN
+      - keyword: SCHEMA
+      - schema_reference:
+          naked_identifier: sales
+      - keyword: TO
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: Reporting
+- statement_terminator: ;
+- statement:
+    access_statement:
+      grant_statement:
+      - keyword: GRANT
+      - keyword: UPDATE
+      - keyword: 'ON'
+      - keyword: ALL
+      - keyword: SEQUENCES
+      - keyword: IN
+      - keyword: SCHEMA
+      - schema_reference:
+          naked_identifier: inventory
+      - keyword: TO
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: OrderEditor
+- statement_terminator: ;
+- statement:
+    access_statement:
+      revoke_statement:
+      - keyword: REVOKE
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: OrderReader
+      - keyword: FROM
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: Reporting
+- statement_terminator: ;
+- statement:
+    access_statement:
+      revoke_statement:
+      - keyword: REVOKE
+      - keyword: SELECT
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: Region
+          end_bracket: )
+      - comma: ','
+      - keyword: UPDATE
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: Region
+          end_bracket: )
+      - keyword: 'ON'
+      - keyword: TABLE
+      - table_reference:
+          naked_identifier: Customers
+      - keyword: FROM
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: OrderEditor
+- statement_terminator: ;
+- statement:
+    access_statement:
+      revoke_statement:
+      - keyword: REVOKE
+      - keyword: SELECT
+      - keyword: 'ON'
+      - keyword: CHANGE
+      - keyword: STREAM
+      - object_reference:
+          naked_identifier: OrderUpdates
+      - keyword: FROM
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: StreamReader
+- statement_terminator: ;
+- statement:
+    access_statement:
+      revoke_statement:
+      - keyword: REVOKE
+      - keyword: SELECT
+      - keyword: 'ON'
+      - keyword: ALL
+      - keyword: TABLES
+      - keyword: IN
+      - keyword: SCHEMA
+      - schema_reference:
+          naked_identifier: sales
+      - keyword: FROM
+      - keyword: ROLE
+      - role_reference:
+          naked_identifier: OrderReader
+- statement_terminator: ;
+- statement:
+    drop_role_statement:
+    - keyword: DROP
+    - keyword: ROLE
+    - naked_identifier: OrderReader
+- statement_terminator: ;

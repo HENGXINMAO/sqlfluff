@@ -1,0 +1,414 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: cd6996b3f016e868473c3ba54f6a4c4e1612e5888402d1d47a49dd03aef5b6c1
+file:
+- statement:
+    create_property_graph_statement:
+    - keyword: CREATE
+    - keyword: PROPERTY
+    - keyword: GRAPH
+    - keyword: IF
+    - keyword: NOT
+    - keyword: EXISTS
+    - object_reference:
+        naked_identifier: Places
+    - keyword: NODE
+    - keyword: TABLES
+    - bracketed:
+      - start_bracket: (
+      - table_reference:
+          naked_identifier: Cities
+      - comma: ','
+      - table_reference:
+          naked_identifier: Airports
+      - end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_property_graph_statement:
+    - keyword: CREATE
+    - keyword: OR
+    - keyword: REPLACE
+    - keyword: PROPERTY
+    - keyword: GRAPH
+    - object_reference:
+        naked_identifier: Travel
+    - keyword: NODE
+    - keyword: TABLES
+    - bracketed:
+      - start_bracket: (
+      - table_reference:
+          naked_identifier: Cities
+      - alias_expression:
+          alias_operator:
+            keyword: AS
+          naked_identifier: City
+      - keyword: KEY
+      - bracketed:
+        - start_bracket: (
+        - column_reference:
+            naked_identifier: CountryId
+        - comma: ','
+        - column_reference:
+            naked_identifier: CityId
+        - end_bracket: )
+      - graph_label:
+          keyword: LABEL
+          naked_identifier: Destination
+          graph_properties:
+            keyword: PROPERTIES
+            bracketed:
+            - start_bracket: (
+            - expression:
+                column_reference:
+                  naked_identifier: Name
+            - comma: ','
+            - expression:
+                column_reference:
+                  naked_identifier: Population
+            - end_bracket: )
+      - graph_label:
+          keyword: LABEL
+          naked_identifier: Municipality
+          graph_properties:
+            keyword: PROPERTIES
+            bracketed:
+            - start_bracket: (
+            - expression:
+                column_reference:
+                  naked_identifier: CityId
+            - comma: ','
+            - expression:
+                column_reference:
+                  naked_identifier: CountryId
+            - end_bracket: )
+      - comma: ','
+      - table_reference:
+          naked_identifier: Airports
+      - alias_expression:
+          alias_operator:
+            keyword: AS
+          naked_identifier: Airport
+      - graph_label:
+        - keyword: DEFAULT
+        - keyword: LABEL
+        - graph_properties:
+          - keyword: PROPERTIES
+          - keyword: ALL
+          - keyword: COLUMNS
+          - keyword: EXCEPT
+          - bracketed:
+              start_bracket: (
+              column_reference:
+                naked_identifier: OwnerId
+              end_bracket: )
+      - end_bracket: )
+    - keyword: EDGE
+    - keyword: TABLES
+    - bracketed:
+      - start_bracket: (
+      - table_reference:
+          naked_identifier: AirportLocations
+      - keyword: SOURCE
+      - keyword: KEY
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: AirportId
+          end_bracket: )
+      - keyword: REFERENCES
+      - naked_identifier: Airport
+      - keyword: DESTINATION
+      - keyword: KEY
+      - bracketed:
+        - start_bracket: (
+        - column_reference:
+            naked_identifier: CountryId
+        - comma: ','
+        - column_reference:
+            naked_identifier: CityId
+        - end_bracket: )
+      - keyword: REFERENCES
+      - naked_identifier: City
+      - bracketed:
+        - start_bracket: (
+        - column_reference:
+            naked_identifier: CountryId
+        - comma: ','
+        - column_reference:
+            naked_identifier: CityId
+        - end_bracket: )
+      - graph_properties:
+        - keyword: 'NO'
+        - keyword: PROPERTIES
+      - comma: ','
+      - table_reference:
+          naked_identifier: Flights
+      - alias_expression:
+          alias_operator:
+            keyword: AS
+          naked_identifier: Route
+      - keyword: KEY
+      - bracketed:
+        - start_bracket: (
+        - column_reference:
+            naked_identifier: OriginId
+        - comma: ','
+        - column_reference:
+            naked_identifier: DestinationId
+        - comma: ','
+        - column_reference:
+            naked_identifier: FlightNumber
+        - end_bracket: )
+      - keyword: SOURCE
+      - keyword: KEY
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: OriginId
+          end_bracket: )
+      - keyword: REFERENCES
+      - naked_identifier: Airport
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: AirportId
+          end_bracket: )
+      - keyword: DESTINATION
+      - keyword: KEY
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: DestinationId
+          end_bracket: )
+      - keyword: REFERENCES
+      - naked_identifier: Airport
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: AirportId
+          end_bracket: )
+      - graph_label:
+          keyword: LABEL
+          naked_identifier: Connection
+          graph_properties:
+            keyword: PROPERTIES
+            bracketed:
+            - start_bracket: (
+            - expression:
+                column_reference:
+                  naked_identifier: FlightNumber
+            - alias_expression:
+                alias_operator:
+                  keyword: AS
+                naked_identifier: Code
+            - comma: ','
+            - expression:
+                column_reference:
+                  naked_identifier: DurationMinutes
+                binary_operator: /
+                numeric_literal: '60.0'
+            - alias_expression:
+                alias_operator:
+                  keyword: AS
+                naked_identifier: DurationHours
+            - end_bracket: )
+      - end_bracket: )
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: validate_element_key_uniqueness
+          comparison_operator:
+            raw_comparison_operator: '='
+          boolean_literal: 'TRUE'
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_property_graph_statement:
+    - keyword: CREATE
+    - keyword: PROPERTY
+    - keyword: GRAPH
+    - object_reference:
+        naked_identifier: Social
+    - keyword: NODE
+    - keyword: TABLES
+    - bracketed:
+      - start_bracket: (
+      - table_reference:
+          naked_identifier: People
+      - graph_properties:
+        - keyword: PROPERTIES
+        - keyword: ARE
+        - keyword: ALL
+        - keyword: COLUMNS
+      - comma: ','
+      - table_reference:
+          naked_identifier: Organizations
+      - graph_label:
+        - keyword: DEFAULT
+        - keyword: LABEL
+        - options_segment:
+            keyword: OPTIONS
+            bracketed:
+              start_bracket: (
+              parameter: description
+              comparison_operator:
+                raw_comparison_operator: '='
+              quoted_literal: "'Registered companies'"
+              end_bracket: )
+        - graph_properties:
+            keyword: PROPERTIES
+            bracketed:
+            - start_bracket: (
+            - expression:
+                column_reference:
+                  naked_identifier: OrganizationId
+            - comma: ','
+            - expression:
+                column_reference:
+                  naked_identifier: Name
+            - options_segment:
+                keyword: OPTIONS
+                bracketed:
+                  start_bracket: (
+                  parameter: synonyms
+                  comparison_operator:
+                    raw_comparison_operator: '='
+                  array_literal:
+                    start_square_bracket: '['
+                    quoted_literal: "'CompanyName'"
+                    end_square_bracket: ']'
+                  end_bracket: )
+            - end_bracket: )
+      - end_bracket: )
+    - keyword: EDGE
+    - keyword: TABLES
+    - bracketed:
+      - start_bracket: (
+      - table_reference:
+          naked_identifier: Employment
+      - keyword: SOURCE
+      - keyword: KEY
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: PersonId
+          end_bracket: )
+      - keyword: REFERENCES
+      - naked_identifier: People
+      - keyword: DESTINATION
+      - keyword: KEY
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: EmployerId
+          end_bracket: )
+      - keyword: REFERENCES
+      - naked_identifier: Organizations
+      - graph_label:
+          keyword: LABEL
+          naked_identifier: WorksFor
+          graph_properties:
+          - keyword: 'NO'
+          - keyword: PROPERTIES
+      - end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_property_graph_statement:
+    - keyword: CREATE
+    - keyword: PROPERTY
+    - keyword: GRAPH
+    - object_reference:
+        naked_identifier: Network
+    - keyword: NODE
+    - keyword: TABLES
+    - bracketed:
+      - start_bracket: (
+      - table_reference:
+          naked_identifier: Entities
+      - keyword: DYNAMIC
+      - keyword: LABEL
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: Kind
+          end_bracket: )
+      - keyword: DYNAMIC
+      - keyword: PROPERTIES
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: Attributes
+          end_bracket: )
+      - end_bracket: )
+    - keyword: EDGE
+    - keyword: TABLES
+    - bracketed:
+      - start_bracket: (
+      - table_reference:
+          naked_identifier: Connections
+      - keyword: SOURCE
+      - keyword: KEY
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: FromId
+          end_bracket: )
+      - keyword: REFERENCES
+      - naked_identifier: Entities
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: EntityId
+          end_bracket: )
+      - keyword: DESTINATION
+      - keyword: KEY
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: ToId
+          end_bracket: )
+      - keyword: REFERENCES
+      - naked_identifier: Entities
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: EntityId
+          end_bracket: )
+      - keyword: DYNAMIC
+      - keyword: LABEL
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: Kind
+          end_bracket: )
+      - keyword: DYNAMIC
+      - keyword: PROPERTIES
+      - bracketed:
+          start_bracket: (
+          column_reference:
+            naked_identifier: Attributes
+          end_bracket: )
+      - end_bracket: )
+- statement_terminator: ;
+- statement:
+    drop_property_graph_statement:
+    - keyword: DROP
+    - keyword: PROPERTY
+    - keyword: GRAPH
+    - keyword: IF
+    - keyword: EXISTS
+    - object_reference:
+        naked_identifier: Social
+- statement_terminator: ;
+- statement:
+    drop_property_graph_statement:
+    - keyword: DROP
+    - keyword: PROPERTY
+    - keyword: GRAPH
+    - object_reference:
+        naked_identifier: Network
+- statement_terminator: ;

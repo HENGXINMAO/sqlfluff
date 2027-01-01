@@ -1,0 +1,267 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 0fc9a5c17d7205144c77680306081fbd6514dd3246e508d0bd38c5f5a95f6581
+file:
+- statement:
+    create_function_statement:
+    - keyword: CREATE
+    - keyword: FUNCTION
+    - function_name:
+        function_name_identifier: Doubled
+    - bracketed:
+        start_bracket: (
+        parameter: v
+        data_type:
+          data_type_identifier: INT64
+        end_bracket: )
+    - keyword: RETURNS
+    - data_type:
+        data_type_identifier: INT64
+    - keyword: AS
+    - bracketed:
+        start_bracket: (
+        expression:
+          column_reference:
+            naked_identifier: v
+          binary_operator: '*'
+          numeric_literal: '2'
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_function_statement:
+    - keyword: CREATE
+    - keyword: OR
+    - keyword: REPLACE
+    - keyword: FUNCTION
+    - function_name:
+        function_name_identifier: Greeting
+    - bracketed:
+      - start_bracket: (
+      - parameter: username
+      - data_type:
+          data_type_identifier: STRING
+      - comma: ','
+      - parameter: prefix
+      - data_type:
+          data_type_identifier: STRING
+      - keyword: DEFAULT
+      - expression:
+          quoted_literal: "'Hello'"
+      - end_bracket: )
+    - keyword: RETURNS
+    - data_type:
+        data_type_identifier: STRING
+    - keyword: SQL
+    - keyword: SECURITY
+    - keyword: INVOKER
+    - keyword: AS
+    - bracketed:
+        start_bracket: (
+        expression:
+          function:
+            function_name:
+              function_name_identifier: CONCAT
+            function_contents:
+              bracketed:
+              - start_bracket: (
+              - expression:
+                  column_reference:
+                    naked_identifier: prefix
+              - comma: ','
+              - expression:
+                  quoted_literal: "' '"
+              - comma: ','
+              - expression:
+                  column_reference:
+                    naked_identifier: username
+              - end_bracket: )
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_function_statement:
+    - keyword: CREATE
+    - keyword: FUNCTION
+    - function_name:
+        function_name_identifier: NextJobId
+    - bracketed:
+        start_bracket: (
+        end_bracket: )
+    - keyword: RETURNS
+    - data_type:
+        data_type_identifier: STRING
+    - keyword: VOLATILE
+    - keyword: SQL
+    - keyword: SECURITY
+    - keyword: INVOKER
+    - keyword: AS
+    - bracketed:
+        start_bracket: (
+        expression:
+          function:
+            function_name:
+              function_name_identifier: GENERATE_UUID
+            function_contents:
+              bracketed:
+                start_bracket: (
+                end_bracket: )
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_function_statement:
+    - keyword: CREATE
+    - keyword: FUNCTION
+    - function_name:
+        function_name_identifier: CurrentLabel
+    - bracketed:
+        start_bracket: (
+        end_bracket: )
+    - keyword: RETURNS
+    - data_type:
+        data_type_identifier: STRING
+    - keyword: NOT
+    - keyword: DETERMINISTIC
+    - keyword: AS
+    - bracketed:
+        start_bracket: (
+        expression:
+          function:
+            function_name:
+              function_name_identifier: CAST
+            function_contents:
+              bracketed:
+                start_bracket: (
+                expression:
+                  function:
+                    function_name:
+                      function_name_identifier: CURRENT_TIMESTAMP
+                    function_contents:
+                      bracketed:
+                        start_bracket: (
+                        end_bracket: )
+                keyword: AS
+                data_type:
+                  data_type_identifier: STRING
+                end_bracket: )
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_function_statement:
+    - keyword: CREATE
+    - keyword: FUNCTION
+    - function_name:
+        naked_identifier: Billing
+        dot: .
+        function_name_identifier: Tax
+    - bracketed:
+      - start_bracket: (
+      - parameter: amount
+      - data_type:
+          data_type_identifier: NUMERIC
+      - comma: ','
+      - parameter: reduced
+      - data_type:
+          data_type_identifier: BOOL
+      - keyword: DEFAULT
+      - expression:
+          boolean_literal: 'FALSE'
+      - end_bracket: )
+    - keyword: RETURNS
+    - data_type:
+        data_type_identifier: NUMERIC
+    - keyword: SQL
+    - keyword: SECURITY
+    - keyword: INVOKER
+    - keyword: LANGUAGE
+    - naked_identifier: SQL
+    - keyword: AS
+    - bracketed:
+        start_bracket: (
+        expression:
+          case_expression:
+          - keyword: CASE
+          - when_clause:
+            - keyword: WHEN
+            - expression:
+                column_reference:
+                  naked_identifier: reduced
+            - keyword: THEN
+            - expression:
+                column_reference:
+                  naked_identifier: amount
+                binary_operator: '*'
+                data_type:
+                  data_type_identifier: NUMERIC
+                quoted_literal: "'0.05'"
+          - else_clause:
+              keyword: ELSE
+              expression:
+                column_reference:
+                  naked_identifier: amount
+                binary_operator: '*'
+                data_type:
+                  data_type_identifier: NUMERIC
+                quoted_literal: "'0.1'"
+          - keyword: END
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_function_statement:
+    - keyword: CREATE
+    - keyword: FUNCTION
+    - function_name:
+        function_name_identifier: Estimate
+    - bracketed:
+      - start_bracket: (
+      - parameter: density
+      - data_type:
+          data_type_identifier: FLOAT64
+      - comma: ','
+      - parameter: weights
+      - data_type:
+          data_type:
+            keyword: ARRAY
+            start_angle_bracket: <
+            data_type:
+              data_type_identifier: FLOAT64
+            end_angle_bracket: '>'
+      - end_bracket: )
+    - keyword: RETURNS
+    - data_type:
+        data_type_identifier: FLOAT64
+    - keyword: REMOTE
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+        - start_bracket: (
+        - parameter: endpoint
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - quoted_literal: "'//run.googleapis.com/projects/sample/locations/us-central1/services/estimate'"
+        - comma: ','
+        - parameter: max_batching_rows
+        - comparison_operator:
+            raw_comparison_operator: '='
+        - numeric_literal: '32'
+        - end_bracket: )
+- statement_terminator: ;
+- statement:
+    drop_function_statement:
+    - keyword: DROP
+    - keyword: FUNCTION
+    - keyword: IF
+    - keyword: EXISTS
+    - function_name:
+        naked_identifier: Billing
+        dot: .
+        function_name_identifier: Tax
+- statement_terminator: ;
+- statement:
+    drop_function_statement:
+    - keyword: DROP
+    - keyword: FUNCTION
+    - function_name:
+        function_name_identifier: Greeting
+- statement_terminator: ;

@@ -1,0 +1,434 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 41a9ecc8238cdd019caafd51309efce4fc87c0f62deb33651a41ead10357a71e
+file:
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: ADD
+    - keyword: COLUMN
+    - column_definition:
+        naked_identifier: ItemName
+        data_type:
+          data_type_identifier: STRING
+          bracketed_arguments:
+            bracketed:
+              start_bracket: (
+              numeric_literal: '150'
+              end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: ADD
+    - keyword: IF
+    - keyword: NOT
+    - keyword: EXISTS
+    - column_definition:
+        naked_identifier: TaxCode
+        data_type:
+          data_type_identifier: STRING
+          bracketed_arguments:
+            bracketed:
+              start_bracket: (
+              numeric_literal: '12'
+              end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - keyword: IF
+    - keyword: EXISTS
+    - table_reference:
+        naked_identifier: Items
+    - keyword: ADD
+    - keyword: COLUMN
+    - keyword: IF
+    - keyword: NOT
+    - keyword: EXISTS
+    - column_definition:
+        naked_identifier: Price
+        data_type:
+          data_type_identifier: NUMERIC
+        keyword: DEFAULT
+        bracketed:
+          start_bracket: (
+          expression:
+            numeric_literal: '0'
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: ADD
+    - column_definition:
+        naked_identifier: Updated
+        data_type:
+          data_type_identifier: TIMESTAMP
+        options_segment:
+          keyword: OPTIONS
+          bracketed:
+            start_bracket: (
+            parameter: allow_commit_timestamp
+            comparison_operator:
+              raw_comparison_operator: '='
+            boolean_literal: 'true'
+            end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: ADD
+    - column_definition:
+      - naked_identifier: Total
+      - data_type:
+          data_type_identifier: NUMERIC
+      - keyword: AS
+      - bracketed:
+          start_bracket: (
+          expression:
+          - column_reference:
+              naked_identifier: Price
+          - binary_operator: '*'
+          - column_reference:
+              naked_identifier: Quantity
+          end_bracket: )
+      - keyword: STORED
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: ADD
+    - column_definition:
+      - naked_identifier: SearchTerms
+      - data_type:
+          data_type_identifier: TOKENLIST
+      - keyword: AS
+      - bracketed:
+          start_bracket: (
+          expression:
+            function:
+              function_name:
+                function_name_identifier: TOKENIZE_FULLTEXT
+              function_contents:
+                bracketed:
+                  start_bracket: (
+                  expression:
+                    column_reference:
+                      naked_identifier: ItemName
+                  end_bracket: )
+          end_bracket: )
+      - keyword: HIDDEN
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: ADD
+    - column_definition:
+      - naked_identifier: StockCode
+      - data_type:
+          data_type_identifier: INT64
+      - keyword: GENERATED
+      - keyword: BY
+      - keyword: DEFAULT
+      - keyword: AS
+      - keyword: IDENTITY
+      - bracketed:
+          start_bracket: (
+          keyword: BIT_REVERSED_POSITIVE
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: ALTER
+    - keyword: COLUMN
+    - naked_identifier: ItemName
+    - data_type:
+        data_type_identifier: STRING
+        bracketed:
+          start_bracket: (
+          keyword: MAX
+          end_bracket: )
+    - keyword: NOT
+    - keyword: 'NULL'
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: ALTER
+    - naked_identifier: TaxCode
+    - data_type:
+        data_type_identifier: STRING
+        bracketed_arguments:
+          bracketed:
+            start_bracket: (
+            numeric_literal: '32'
+            end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: ALTER
+    - keyword: COLUMN
+    - naked_identifier: Updated
+    - keyword: SET
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: allow_commit_timestamp
+          comparison_operator:
+            raw_comparison_operator: '='
+          null_literal: 'null'
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: ALTER
+    - naked_identifier: ItemName
+    - keyword: SET
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: locality_group
+          comparison_operator:
+            raw_comparison_operator: '='
+          quoted_literal: "'hot_data'"
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: ALTER
+    - keyword: COLUMN
+    - naked_identifier: Price
+    - keyword: SET
+    - keyword: DEFAULT
+    - bracketed:
+        start_bracket: (
+        expression:
+          numeric_literal: '1'
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: ALTER
+    - naked_identifier: Price
+    - keyword: DROP
+    - keyword: DEFAULT
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: ALTER
+    - naked_identifier: Updated
+    - keyword: SET
+    - keyword: 'ON'
+    - keyword: UPDATE
+    - bracketed:
+        start_bracket: (
+        expression:
+          function:
+            function_name:
+              function_name_identifier: CURRENT_TIMESTAMP
+            function_contents:
+              bracketed:
+                start_bracket: (
+                end_bracket: )
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: ALTER
+    - keyword: COLUMN
+    - naked_identifier: Updated
+    - keyword: DROP
+    - keyword: 'ON'
+    - keyword: UPDATE
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: ALTER
+    - naked_identifier: Quantity
+    - data_type:
+        data_type_identifier: INT64
+    - keyword: NOT
+    - keyword: 'NULL'
+    - keyword: DEFAULT
+    - bracketed:
+        start_bracket: (
+        expression:
+          numeric_literal: '0'
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: ALTER
+    - naked_identifier: DisplayName
+    - data_type:
+        data_type_identifier: STRING
+        bracketed:
+          start_bracket: (
+          keyword: MAX
+          end_bracket: )
+    - keyword: AS
+    - bracketed:
+        start_bracket: (
+        expression:
+          function:
+            function_name:
+              function_name_identifier: LOWER
+            function_contents:
+              bracketed:
+                start_bracket: (
+                expression:
+                  column_reference:
+                    naked_identifier: ItemName
+                end_bracket: )
+        end_bracket: )
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: ALTER
+    - keyword: COLUMN
+    - naked_identifier: StockCode
+    - keyword: ALTER
+    - keyword: IDENTITY
+    - keyword: SET
+    - skip_range:
+      - keyword: SKIP
+      - keyword: RANGE
+      - numeric_literal: '100'
+      - comma: ','
+      - numeric_literal: '200'
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: ALTER
+    - naked_identifier: StockCode
+    - keyword: ALTER
+    - keyword: IDENTITY
+    - keyword: SET
+    - keyword: 'NO'
+    - keyword: SKIP
+    - keyword: RANGE
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: ALTER
+    - keyword: COLUMN
+    - naked_identifier: StockCode
+    - keyword: ALTER
+    - keyword: IDENTITY
+    - keyword: RESTART
+    - keyword: COUNTER
+    - keyword: WITH
+    - numeric_literal: '500'
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: DROP
+    - keyword: COLUMN
+    - naked_identifier: ItemName
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: DROP
+    - naked_identifier: TaxCode
+- statement_terminator: ;
+- statement:
+    alter_table_statement:
+    - keyword: ALTER
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: Items
+    - keyword: SET
+    - options_segment:
+        keyword: OPTIONS
+        bracketed:
+          start_bracket: (
+          parameter: locality_group
+          comparison_operator:
+            raw_comparison_operator: '='
+          quoted_literal: "'cold_data'"
+          end_bracket: )
+- statement_terminator: ;

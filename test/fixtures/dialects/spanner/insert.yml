@@ -1,0 +1,447 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: f459e6554503033ccb418f0fa3fb0112d6a2a1003b56e9d87d8ab710c253ea78
+file:
+- statement:
+    insert_statement:
+    - keyword: INSERT
+    - keyword: OR
+    - keyword: IGNORE
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: my_table
+    - bracketed:
+        start_bracket: (
+        column_reference:
+          naked_identifier: id
+        end_bracket: )
+    - values_clause:
+        keyword: VALUES
+        bracketed:
+          start_bracket: (
+          quoted_literal: "'item-1'"
+          end_bracket: )
+- statement_terminator: ;
+- statement:
+    insert_statement:
+    - keyword: INSERT
+    - keyword: OR
+    - keyword: UPDATE
+    - table_reference:
+        naked_identifier: Orders
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: OrderId
+      - comma: ','
+      - column_reference:
+          naked_identifier: Quantity
+      - comma: ','
+      - column_reference:
+          naked_identifier: SubmittedAt
+      - end_bracket: )
+    - values_clause:
+        keyword: VALUES
+        bracketed:
+        - start_bracket: (
+        - parameterized_expression:
+            at_sign_literal: '@id'
+        - comma: ','
+        - parameterized_expression:
+            at_sign_literal: '@quantity'
+        - comma: ','
+        - expression:
+            function:
+              function_name:
+                function_name_identifier: PENDING_COMMIT_TIMESTAMP
+              function_contents:
+                bracketed:
+                  start_bracket: (
+                  end_bracket: )
+        - end_bracket: )
+- statement_terminator: ;
+- statement:
+    insert_statement:
+    - keyword: INSERT
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: Stock
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: ItemId
+      - comma: ','
+      - column_reference:
+          naked_identifier: Label
+      - comma: ','
+      - column_reference:
+          naked_identifier: Quantity
+      - end_bracket: )
+    - values_clause:
+      - keyword: VALUES
+      - bracketed:
+        - start_bracket: (
+        - numeric_literal: '1'
+        - comma: ','
+        - quoted_literal: "'Primary'"
+        - comma: ','
+        - numeric_literal: '2'
+        - end_bracket: )
+      - comma: ','
+      - bracketed:
+        - start_bracket: (
+        - numeric_literal: '2'
+        - comma: ','
+        - quoted_literal: "'Secondary'"
+        - comma: ','
+        - keyword: DEFAULT
+        - end_bracket: )
+    - returning_clause:
+      - keyword: THEN
+      - keyword: RETURN
+      - select_clause_element:
+          column_reference:
+            naked_identifier: ItemId
+      - comma: ','
+      - select_clause_element:
+          column_reference:
+            naked_identifier: Quantity
+- statement_terminator: ;
+- statement:
+    insert_statement:
+    - keyword: INSERT
+    - keyword: OR
+    - keyword: UPDATE
+    - keyword: INTO
+    - table_reference:
+      - naked_identifier: sales
+      - dot: .
+      - naked_identifier: Orders
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: OrderId
+      - comma: ','
+      - column_reference:
+          naked_identifier: Quantity
+      - comma: ','
+      - column_reference:
+          naked_identifier: Price
+      - end_bracket: )
+    - values_clause:
+      - keyword: VALUES
+      - bracketed:
+        - start_bracket: (
+        - numeric_literal: '1'
+        - comma: ','
+        - numeric_literal: '3'
+        - comma: ','
+        - numeric_literal: '100'
+        - end_bracket: )
+      - comma: ','
+      - bracketed:
+        - start_bracket: (
+        - numeric_literal: '2'
+        - comma: ','
+        - numeric_literal: '5'
+        - comma: ','
+        - numeric_literal: '200'
+        - end_bracket: )
+    - returning_clause:
+      - keyword: THEN
+      - keyword: RETURN
+      - keyword: WITH
+      - keyword: ACTION
+      - alias_expression:
+          alias_operator:
+            keyword: AS
+          naked_identifier: Operation
+      - select_clause_element:
+          column_reference:
+            naked_identifier: OrderId
+      - comma: ','
+      - select_clause_element:
+          expression:
+          - column_reference:
+              naked_identifier: Quantity
+          - binary_operator: '*'
+          - column_reference:
+              naked_identifier: Price
+          alias_expression:
+            alias_operator:
+              keyword: AS
+            naked_identifier: Amount
+- statement_terminator: ;
+- statement:
+    insert_statement:
+    - keyword: INSERT
+    - keyword: OR
+    - keyword: IGNORE
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: Accounts
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: AccountId
+      - comma: ','
+      - column_reference:
+          naked_identifier: Email
+      - comma: ','
+      - column_reference:
+          naked_identifier: Active
+      - end_bracket: )
+    - select_statement:
+        select_clause:
+        - keyword: SELECT
+        - select_clause_element:
+            column_reference:
+              naked_identifier: AccountId
+        - comma: ','
+        - select_clause_element:
+            function:
+              function_name:
+                function_name_identifier: LOWER
+              function_contents:
+                bracketed:
+                  start_bracket: (
+                  expression:
+                    column_reference:
+                      naked_identifier: Email
+                  end_bracket: )
+        - comma: ','
+        - select_clause_element:
+            expression:
+              case_expression:
+              - keyword: CASE
+              - when_clause:
+                - keyword: WHEN
+                - expression:
+                    column_reference:
+                      naked_identifier: Disabled
+                - keyword: THEN
+                - expression:
+                    boolean_literal: 'FALSE'
+              - else_clause:
+                  keyword: ELSE
+                  expression:
+                    boolean_literal: 'TRUE'
+              - keyword: END
+        from_clause:
+          keyword: FROM
+          from_expression:
+            from_expression_element:
+              table_expression:
+                table_reference:
+                  naked_identifier: PendingAccounts
+        where_clause:
+          keyword: WHERE
+          expression:
+          - column_reference:
+              naked_identifier: Email
+          - keyword: IS
+          - keyword: NOT
+          - null_literal: 'NULL'
+    - returning_clause:
+      - keyword: THEN
+      - keyword: RETURN
+      - keyword: WITH
+      - keyword: ACTION
+      - select_clause_element:
+          wildcard_expression:
+            wildcard_identifier:
+              star: '*'
+- statement_terminator: ;
+- statement:
+    insert_statement:
+      keyword: INSERT
+      table_reference:
+        naked_identifier: CopyTable
+      bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: ItemId
+      - comma: ','
+      - column_reference:
+          naked_identifier: ItemName
+      - end_bracket: )
+      select_statement:
+        select_clause:
+        - keyword: SELECT
+        - select_clause_element:
+            column_reference:
+              naked_identifier: ItemId
+        - comma: ','
+        - select_clause_element:
+            column_reference:
+              naked_identifier: ItemName
+        from_clause:
+          keyword: FROM
+          from_expression:
+            from_expression_element:
+              table_expression:
+                table_reference:
+                  naked_identifier: OriginalTable
+        where_clause:
+          keyword: WHERE
+          expression:
+            column_reference:
+              naked_identifier: Visible
+            comparison_operator:
+              raw_comparison_operator: '='
+            boolean_literal: 'TRUE'
+- statement_terminator: ;
+- statement:
+    insert_statement:
+    - keyword: INSERT
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: Purchases
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: PurchaseId
+      - comma: ','
+      - column_reference:
+          naked_identifier: Discount
+      - end_bracket: )
+    - values_clause:
+        keyword: VALUES
+        bracketed:
+          start_bracket: (
+          parameterized_expression:
+            at_sign_literal: '@id'
+          comma: ','
+          expression:
+            case_expression:
+            - keyword: CASE
+            - when_clause:
+              - keyword: WHEN
+              - expression:
+                  parameterized_expression:
+                    at_sign_literal: '@is_premium'
+              - keyword: THEN
+              - expression:
+                  numeric_literal: '20'
+            - else_clause:
+                keyword: ELSE
+                expression:
+                  numeric_literal: '0'
+            - keyword: END
+          end_bracket: )
+    - keyword: ASSERT_ROWS_MODIFIED
+    - numeric_literal: '1'
+    - returning_clause:
+      - keyword: THEN
+      - keyword: RETURN
+      - select_clause_element:
+          column_reference:
+            naked_identifier: PurchaseId
+      - comma: ','
+      - select_clause_element:
+          column_reference:
+            naked_identifier: Discount
+- statement_terminator: ;
+- statement:
+    insert_statement:
+    - keyword: INSERT
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: Inventory
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: Sku
+      - comma: ','
+      - column_reference:
+          naked_identifier: Available
+      - comma: ','
+      - column_reference:
+          naked_identifier: UpdatedAt
+      - end_bracket: )
+    - values_clause:
+        keyword: VALUES
+        bracketed:
+        - start_bracket: (
+        - quoted_literal: "'item-104'"
+        - comma: ','
+        - numeric_literal: '5'
+        - comma: ','
+        - expression:
+            function:
+              function_name:
+                function_name_identifier: CURRENT_TIMESTAMP
+              function_contents:
+                bracketed:
+                  start_bracket: (
+                  end_bracket: )
+        - end_bracket: )
+    - returning_clause:
+      - keyword: THEN
+      - keyword: RETURN
+      - select_clause_element:
+          wildcard_expression:
+            wildcard_identifier:
+              star: '*'
+            select_except_clause:
+              keyword: EXCEPT
+              bracketed:
+                start_bracket: (
+                naked_identifier: UpdatedAt
+                end_bracket: )
+- statement_terminator: ;
+- statement:
+    insert_statement:
+    - keyword: INSERT
+    - keyword: INTO
+    - table_reference:
+        naked_identifier: Profiles
+    - bracketed:
+      - start_bracket: (
+      - column_reference:
+          naked_identifier: ProfileId
+      - comma: ','
+      - column_reference:
+          naked_identifier: Name
+      - comma: ','
+      - column_reference:
+          naked_identifier: Email
+      - end_bracket: )
+    - values_clause:
+        keyword: VALUES
+        bracketed:
+        - start_bracket: (
+        - numeric_literal: '1'
+        - comma: ','
+        - quoted_literal: "'Kai'"
+        - comma: ','
+        - quoted_literal: "'EXAMPLE@EXAMPLE.ORG'"
+        - end_bracket: )
+    - returning_clause:
+      - keyword: THEN
+      - keyword: RETURN
+      - select_clause_element:
+          wildcard_expression:
+            wildcard_identifier:
+              star: '*'
+            select_replace_clause:
+              keyword: REPLACE
+              bracketed:
+                start_bracket: (
+                function:
+                  function_name:
+                    function_name_identifier: LOWER
+                  function_contents:
+                    bracketed:
+                      start_bracket: (
+                      expression:
+                        column_reference:
+                          naked_identifier: Email
+                      end_bracket: )
+                keyword: AS
+                naked_identifier: Email
+                end_bracket: )
+- statement_terminator: ;
