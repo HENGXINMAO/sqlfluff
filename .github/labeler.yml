@@ -61,6 +61,9 @@ snowflake:
 soql:
   - "/(soql)/i"
 
+spanner:
+  - "/(spanner)/i"
+
 sparksql:
   - "/(sparksql)/i"
 
