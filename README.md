@@ -62,6 +62,7 @@ currently supports the following SQL dialects (though perhaps not in full):
 - [Redshift](https://docs.aws.amazon.com/redshift/index.html)
 - [Snowflake](https://www.snowflake.com/)
 - [SOQL](https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/sforce_api_calls_soql.htm)
+- [Spanner (GoogleSQL)](https://cloud.google.com/spanner/docs/reference/standard-sql/overview)
 - [SparkSQL](https://spark.apache.org/docs/latest/)
 - [SQLite](https://www.sqlite.org/)
 - [StarRocks](https://www.starrocks.io)
